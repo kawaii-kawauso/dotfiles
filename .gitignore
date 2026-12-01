@@ -21,6 +21,7 @@
 # 実体は残したまま、このリポジトリでは追跡しない
 .claude/skills/frontend-design/
 .claude/skills/synced/
+.claude/skills/yomiyasu
 
 # その他: 一時ファイル・ログ
 *.log
