@@ -27,6 +27,7 @@
 - [ ] #14 評価の限界と複数画面の見方を出力・手順に明記する（#13 の後） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
 - [ ] #15 EN 301 549・WCAG 3・DFA・Liquid Glassの記述を更新する（#14 の後） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
 - [ ] #16 FTC・JIS・改善案指針を原文確認してから追記する（#15 の後・許可ホスト追加待ち） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
+- [x] #19 視線の流れ（F型・Z型）のチェック項目と根拠を追加する → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
 
 ### リモートブランチの整理
 - [ ] #17 マージ済みのリモートブランチ40本を手元から削除し、head branchの自動削除を有効にする（クラウドからは削除不可） → [docs/tasks/branch-cleanup.md](branch-cleanup.md)
