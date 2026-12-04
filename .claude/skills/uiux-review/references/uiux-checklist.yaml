@@ -639,6 +639,26 @@ items:
     auto: false
     severity: low
 
+  - id: GST-08
+    category: layout
+    ref: 視線の流れ/F型
+    check: 文字の多い所で、要点が上の数行と行・段落の書き出しにある
+    rule: 日時・金額・結論などが、長い行の後半や段落の途中にしか無い状態を避ける。見出し・太字・箇条書きの先頭に置く
+    requires: [screenshot, code]
+    auto: false
+    severity: medium
+    note: F型が起きるのは整形の無い文字の多い所。見出しや箇条書きで構成済みの所、要素の少ない画面には当てはめない
+
+  - id: GST-09
+    category: layout
+    ref: 視線の流れ/Z型
+    check: 要素の少ない画面（ヒーロー等）で、始点の左上に何の画面かが、終点の右下付近に主要CTAがある
+    rule: 主要CTAが視線の終点（右下）から外れ、最も見られにくい左下にしか無い状態を避ける。色・大きさ・写真で視線を誘導できていればよい
+    requires: [screenshot]
+    auto: false
+    severity: low
+    note: 経験則で視線追跡の裏付けは弱いので、確信度は「推定」以下にする。型どおりでないこと自体は指摘しない。CTAが見つからない事象は WALK-02 に寄せる
+
   - id: NORM-01
     category: layout
     ref: Norman/マッピング
