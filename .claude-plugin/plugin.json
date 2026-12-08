@@ -1,0 +1,30 @@
+{
+  "name": "dotfiles",
+  "version": "1.0.0",
+  "description": "dotfilesの自作・同梱スキルのうち、手元PCに依存せずclaude.aiやクラウドでも動くもの",
+  "author": {
+    "name": "kawaii-kawauso"
+  },
+  "skills": [
+    "./.claude/skills/code-comments",
+    "./.claude/skills/code-naming",
+    "./.claude/skills/code-review-checklist",
+    "./.claude/skills/design-antipatterns",
+    "./.claude/skills/diagram",
+    "./.claude/skills/doc-coauthoring",
+    "./.claude/skills/game-dev",
+    "./.claude/skills/github-conventions",
+    "./.claude/skills/landing-page-design",
+    "./.claude/skills/mcp-builder",
+    "./.claude/skills/model-routing",
+    "./.claude/skills/security-by-design",
+    "./.claude/skills/semver",
+    "./.claude/skills/theme-factory",
+    "./.claude/skills/to-html",
+    "./.claude/skills/todo-format",
+    "./.claude/skills/track-issues",
+    "./.claude/skills/uiux-review",
+    "./.claude/skills/web-artifacts-builder",
+    "./.claude/skills/webapp-testing"
+  ]
+}
