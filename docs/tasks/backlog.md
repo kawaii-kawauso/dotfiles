@@ -28,6 +28,8 @@
 - [ ] #15 EN 301 549・WCAG 3・DFA・Liquid Glassの記述を更新する（#14 の後） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
 - [ ] #16 FTC・JIS・改善案指針を原文確認してから追記する（#15 の後・許可ホスト追加待ち） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
 - [x] #19 視線の流れ（F型・Z型）のチェック項目と根拠を追加する → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
+- [x] #22 公式のdesignプラグイン4スキル（design-critique・accessibility-review・design-system・ux-copy）にあってuiux-reviewに無い観点を取り込む → [.claude/skills/uiux-review/SKILL.md](../../.claude/skills/uiux-review/SKILL.md)
+- [ ] #23 手順書の食い違い4点を直す（WALK-*のrequiresにcodeが無い、runtimeが無いときの書き方が無い、codeで代替したときの確信度がinferred以上で確定も許す、深刻度の±1補正が任意か必須か読めない） → [.claude/skills/uiux-review/references/uiux-checklist.yaml](../../.claude/skills/uiux-review/references/uiux-checklist.yaml)
 
 ### リモートブランチの整理
 - [ ] #17 マージ済みのリモートブランチ40本を手元から削除し、head branchの自動削除を有効にする（クラウドからは削除不可） → [docs/tasks/branch-cleanup.md](branch-cleanup.md)

@@ -63,12 +63,23 @@ output_format: |
 
 # 出力全体の構成（指摘1件の形だけでなく、全体の順序もこれに従う）
 output_structure: |
-  1. サマリ（3行以内。前提とした目的、高が何件か、最優先の1件は何か）
-  2. シナリオ別ウォークスルー表（walkthrough を実施したときのみ）
-  3. 深刻度: 高 → 中 → 低 の順（category順・id順にはしない）
-  4. 要確認（別枠。質問形式。自己検証で移した high は先頭に深刻度を付けて残す）
-  5. 良い点（指摘が3件以上あるときのみ1〜2件。深刻度・確信度は付けない）
+  1. サマリ（3行以内。前提とした目的と段階、高が何件か、最優先の1件は何か）
+  2. 直す順番（指摘が4件以上あるときのみ。上位3件を 順／何を／なぜ／具体的な変更 の表で。影響の大きい順）
+  3. シナリオ別ウォークスルー表（walkthrough を実施したときのみ）
+  4. 深刻度: 高 → 中 → 低 の順（category順・id順にはしない）
+  5. 要確認（別枠。質問形式。自己検証で移した high は先頭に深刻度を付けて残す）
+  6. 良い点（指摘が3件以上あるときのみ1〜2件。深刻度・確信度は付けない）
+  7. 付記（実測・計算したときのみ。appendix_format の表）
   指摘が0件の場合は「指摘なし」と明記し、代わりに要確認を厚く出す。
+
+# 付記の表。計算・実測した分だけ出す（全要素を埋めるための推測はしない）
+appendix_format: |
+  コントラスト（計算した組み合わせ。A11Y-P-02 / A11Y-P-03 / THEME-01）
+  | 要素 | 前景 | 背景 | 文字の大きさ | 比 | 基準 | 合否 |
+  キーボード（実測または操作を実装したコードから。A11Y-O-01 / A11Y-O-03 / A11Y-O-04 / A11Y-O-15）
+  | 要素 | Tabで届く順 | Enter・Space | Esc | 矢印キー | 問題 → id |
+  読み上げ（アクセシビリティツリーまたはコードから。A11Y-R-04 / A11Y-U-02）
+  | 要素 | 役割 | 名前 | 状態 | 問題 → id |
 
 # ○=迷わない / △=迷うが辿り着ける / ×=詰まる。△は low〜medium、×は WALK-* の既定 severity で指摘にする
 walkthrough_format: |
@@ -202,6 +213,18 @@ items:
     check: 音声のみ・映像のみの収録済みメディアに代替がある
     rule: 音声のみはテキスト書き起こし、音声の無い動画は内容を説明するテキストか音声トラック。字幕（A11Y-P-07）とは別基準
     requires: [code, screenshot]
+    auto: false
+    severity: medium
+
+  - id: A11Y-P-10
+    category: accessibility
+    ref: WCAG 1.4.4 (AA)
+    check: 文字を200%に拡大しても内容と機能が欠けない
+    rule: >-
+      ブラウザのズーム200%、または文字サイズだけを200%にしたとき、文字が切れる・重なる・
+      ボタンが画面外に出て押せない、が起きない。固定の高さ・px指定の文字サイズ・overflow: hidden の組み合わせに注意する。
+      320px幅で横スクロールしない（リフロー）は A11Y-P-05 の担当
+    requires: [runtime, code]
     auto: false
     severity: medium
 
@@ -348,6 +371,19 @@ items:
     auto: false
     severity: low
 
+  - id: A11Y-O-15
+    category: accessibility
+    ref: WAI-ARIA APG / WCAG 2.1.1 (A)
+    check: 独自部品のキー操作が慣習どおり
+    rule: >-
+      ダイアログ・メニュー・ポップオーバーは Esc で閉じ、フォーカスを開いた元の要素へ戻す。
+      タブ・メニュー・ラジオ群・リストボックスは部品の中を矢印キーで移り、部品への出入りは Tab 1回。
+      ボタンは Enter と Space、リンクは Enter で動く
+    requires: [code, runtime]
+    auto: false
+    severity: medium
+    note: 操作自体ができない事象は A11Y-O-01 に寄せて片方のみ出す。ここは操作できるが慣習と違うために迷う事象を扱う。APG は達成基準ではないので「違反」と書かない
+
   # === アクセシビリティ / 理解可能 =============================
   - id: A11Y-U-01
     category: accessibility
@@ -429,6 +465,15 @@ items:
     auto: false
     severity: low
 
+  - id: A11Y-U-09
+    category: accessibility
+    ref: WCAG 3.2.1 (A)
+    check: フォーカスが当たっただけで文脈が変わらない
+    rule: focus 時に送信・画面遷移・新しい窓・モーダルを開かない。入力の変更で起きる事象は A11Y-U-04 (3.2.2) の担当
+    requires: [code, runtime]
+    auto: false
+    severity: medium
+
   # === アクセシビリティ / 堅牢 =================================
   - id: A11Y-R-01
     category: accessibility
@@ -459,6 +504,19 @@ items:
     requires: [code]
     auto: true
     severity: medium
+
+  - id: A11Y-R-04
+    category: accessibility
+    ref: WCAG 4.1.2 (A)
+    check: 独自部品の名前・役割・状態が支援技術に伝わる
+    rule: >-
+      button/a/input で作れない部品（タブ・アコーディオン・メニュー・スイッチ・ダイアログ等）は role を持ち、
+      開閉・選択・押下の状態を aria-expanded / aria-selected / aria-pressed / aria-checked / aria-modal で示し、操作に合わせて更新する。
+      アイコンだけのボタン・リンクにアクセシブルな名前がある
+    requires: [code, runtime]
+    auto: false
+    severity: high
+    note: div+onclick を button にすれば済む事象は A11Y-R-02、入力欄の名前は A11Y-U-02 に寄せて片方のみ出す
 
   # === ニールセン10原則 ========================================
   - id: NN-01
@@ -659,6 +717,20 @@ items:
     severity: low
     note: 経験則で視線追跡の裏付けは弱いので、確信度は「推定」以下にする。型どおりでないこと自体は指摘しない。CTAが見つからない事象は WALK-02 に寄せる
 
+  - id: GST-10
+    category: layout
+    ref: 視覚的階層
+    check: 最初に目が行く要素が、その画面の目的か次に押す物になっている
+    rule: >-
+      大きさ・色・コントラスト・写真で最も強い要素が、画面の主目的（見出し・主役の数字）か主要CTAである。
+      サムネイル・装飾・二次的な情報が主目的より強く見えていない。2番目以降に目が行く順が、読む順・操作の順と合っている
+    requires: [screenshot]
+    auto: false
+    severity: medium
+    note: >-
+      実際の見え方に依存するのでコードだけでは判定しない（確信度は「推定」以下）。
+      主要CTAが見つからない事象は WALK-02、主要ボタン同士の競合は NN-08 に寄せて片方のみ出す
+
   - id: NORM-01
     category: layout
     ref: Norman/マッピング
@@ -766,7 +838,7 @@ items:
   - id: STATE-EMPTY
     category: ui_state
     check: 空状態が設計されている
-    rule: 真っ白でなく、説明と次の行動を示す。初回／検索0件／片付け完了を区別する
+    rule: 真っ白でなく、何の場所か・なぜ空か・どう始めるか（次の行動）を示す。初回／検索0件／片付け完了を区別する
     requires: [screenshot, code]
     auto: false
     severity: medium
@@ -961,6 +1033,33 @@ items:
     auto: false
     severity: low
     note: 次の行動の欠落自体がエラー表示の論点なら NN-09 に寄せて片方のみ出す
+
+  - id: COPY-08
+    category: copy
+    check: 確認ダイアログの問いが、対象・件数・取り返しのつかなさを書いている
+    rule: 「よろしいですか？」でなく「3件のファイルを削除しますか？ 元に戻せません」。ボタンの言葉は COPY-02 の担当
+    requires: [screenshot, code]
+    auto: false
+    severity: medium
+    note: 破壊的操作に確認自体が無い事象は NN-05 に寄せる
+
+  - id: COPY-09
+    category: copy
+    check: ツールチップ・補足文が、ラベルの言い換えでなく新しい情報だけを短く書いている
+    rule: 「保存」ボタンに「保存します」のツールチップを付けない。補足は1文で、そこでしか分からない条件・単位・例を書く
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+
+  - id: COPY-10
+    category: copy
+    check: 場面に合った語調で、画面全体の語調がそろっている
+    rule: >-
+      成功は事実を短く（大げさに祝わない）、エラーは責めずに直し方を、警告は何をすればよいかを書く。
+      です・ます調と常体、カタカナ語と和語の言い分けが画面ごとにぶれていない
+    requires: [screenshot, code]
+    auto: false
+    severity: low
 
   # === ダークパターン ==========================================
   - id: DARK-01
@@ -1325,6 +1424,48 @@ items:
     auto: false
     severity: low
 
+  - id: TOKEN-06
+    category: design_system
+    check: 色・余白・文字サイズを直書きせず、トークン（CSS変数・テーマ）から引いている
+    rule: >-
+      パレット内の値でも、同じ値を部品ごとに直書きしていると変更時に漏れる。
+      直書きの件数を数えて根拠にする（例: 色の16進直書き 14か所、padding の px 直書き 9か所）
+    requires: [code]
+    auto: true
+    severity: low
+    note: パレット外の値は TOKEN-01、スケール外の余白は TOKEN-02 に寄せる。ここはトークンを通しているかだけを見る
+
+  - id: TOKEN-07
+    category: design_system
+    check: 文字の太さ・行間、動きの時間・イージング、枠線の太さも段階が決まっている
+    rule: 太さは2〜3段、動きの時間は2〜3段（例 120ms / 200ms / 320ms）程度にまとまり、部品ごとにばらばらの値になっていない
+    requires: [code]
+    auto: true
+    severity: low
+
+  - id: TOKEN-08
+    category: design_system
+    check: 操作できる部品ごとに、状態の見た目が揃って定義されている
+    rule: >-
+      ボタン・入力欄・リンク・選べる行などが、既定／ホバー／押下／フォーカス／無効／読込中／エラー のうち該当する状態を持つ。
+      同じ種類の部品で、ある物には無効の見た目があり別の物には無い、を避ける
+    requires: [code, screenshot]
+    auto: false
+    severity: medium
+    note: >-
+      フォーカスの見た目の欠落は A11Y-O-02、無効にした理由の欠落は NORM-03 に寄せる。
+      デザインカンプに状態の絵が無いだけなら、指摘ではなく要確認に出す
+
+  - id: TOKEN-09
+    category: design_system
+    check: 同じ役割の部品が別名・別実装で重複していない
+    rule: >-
+      主ボタンが PrimaryButton と .btn-main と素の button＋独自スタイル の3通りある、
+      トークン名が --color-primary と --blue-500 で同じ値を指して使い分けの決まりが無い、などを避ける
+    requires: [code]
+    auto: false
+    severity: low
+
   # === プライバシー ============================================
   - id: PRIV-01
     category: privacy
@@ -1345,7 +1486,7 @@ items:
   - id: TERM-01
     category: consistency
     check: 同義語が混在していない
-    rule: 「登録／申込／サインアップ」「削除／破棄／取り消し」。title・見出し・ナビの間のずれも対象
+    rule: 「登録／申込／サインアップ」「削除／破棄／取り消し」。title・見出し・ナビの間のずれも対象。同じ操作はボタンから完了の知らせまで同じ動詞で呼ぶ（公開する → 公開しました）
     requires: [code, screenshot]
     auto: false
     severity: medium
