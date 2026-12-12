@@ -37,4 +37,7 @@
 - [x] #20 手元PCに依存しないスキル20本をclaude.ai用プラグインとして載せる → [.claude-plugin/plugin.json](../../.claude-plugin/plugin.json)
 - [x] #21 claude.aiのプラグイン画面でdotfilesを追加し、チャットでdotfilesプラグインのスキル一覧を聞いてplugin.jsonの20本だけ出るか確かめる → [README.md](../../README.md)
 
+### 常時読み込まれる CLAUDE.md の整理
+- [x] #22 CLAUDE.md を公式ベストプラクティスに照らし、既定の振る舞いと重なるルールや矛盾を削る → [.claude/CLAUDE.md](../../.claude/CLAUDE.md)
+
 ## 完了（archives/へ移動済み）
