@@ -35,6 +35,6 @@
 
 ### claude.aiでのスキル利用
 - [x] #20 手元PCに依存しないスキル20本をclaude.ai用プラグインとして載せる → [.claude-plugin/plugin.json](../../.claude-plugin/plugin.json)
-- [ ] #21 claude.aiのプラグイン画面でdotfilesを追加し、チャットでdotfilesプラグインのスキル一覧を聞いてplugin.jsonの20本だけ出るか確かめる（本人操作・#20のマージ後） → [README.md](../../README.md)
+- [x] #21 claude.aiのプラグイン画面でdotfilesを追加し、チャットでdotfilesプラグインのスキル一覧を聞いてplugin.jsonの20本だけ出るか確かめる → [README.md](../../README.md)
 
 ## 完了（archives/へ移動済み）
