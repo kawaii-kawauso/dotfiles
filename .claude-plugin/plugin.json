@@ -6,6 +6,7 @@
     "name": "kawaii-kawauso"
   },
   "skills": [
+    "./.claude/skills/article-export",
     "./.claude/skills/code-comments",
     "./.claude/skills/code-naming",
     "./.claude/skills/code-review-checklist",
