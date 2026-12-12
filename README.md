@@ -96,6 +96,8 @@ cd ~/dotfiles
 - `~/.claude/commands` / `~/.claude/skills` / `~/.claude/CLAUDE.md` が無ければ新規にシンボリックリンクを作成
 - 既存のファイル/ディレクトリがあれば `<元のパス>.bak.<実行時刻>` に退避してからリンクを作成（データは消えず退避されるだけ）
 - 既にこのリポジトリへリンク済みなら何もしない（再実行しても安全）
+- `~/.claude/settings.json` に [claude-settings/user-settings.json](claude-settings/user-settings.json) の deny ルール（`.env` を読ませない・`sudo` を実行させない）を足す。既存の設定は残し、書き換える前に `settings.json.bak.<実行時刻>` を作る。`settings.json` 自体はマシンごとに持ち、共有しない
+- このリポジトリの `core.hooksPath` を `.githooks` にし、コミット時に業務語チェック（[.githooks/pre-commit](.githooks/pre-commit)）が走るようにする
 
 ### today-todo viewer
 
@@ -145,12 +147,8 @@ description: <どんな時に使うか。Claude はこの説明文を見て起�
 （本文）
 EOF
 
-# コミット前チェック: 業務ドメインが混ざっていないか
+# 業務語のチェックはコミット時に pre-commit フックが自動で行う
 # （パターン自体が業務語なので、リストは git 管理外の ~/.claude/local/ngwords.txt に置く）
-grep -rniEf ~/.claude/local/ngwords.txt .claude/ \
-  && echo "!! 業務語が混入している。~/.claude/local/ へ退避して任意参照に置き換えること" \
-  || echo "OK"
-
 git add .claude/skills/<skill-name>
 git commit -m "Add <skill-name> skill"
 git push

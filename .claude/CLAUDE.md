@@ -33,4 +33,4 @@
 
 - 認証情報（`.env`・storageState・トークン）をコンテキストに載せない。`cat` で開かず、ログにも出さない。認証は環境変数や `globalSetup` で付与し、ブラウザ操作ツールでログインフォームに入力しない。
 - スクリーンショット等のテスト時の一時生成物は、絶対パスで `/tmp` かジョブのtmpに保存する。
-- `~/.claude/{CLAUDE.md, commands, skills}` は公開dotfilesへのsymlink。ここに顧客名・案件名・ホスト名などの業務固有名詞を書かない（判定と退避先は dotfiles の README）。コミット前に `grep -rniEf ~/.claude/local/ngwords.txt .claude/` を流す。
+- `~/.claude/{CLAUDE.md, commands, skills}` は公開dotfilesへのsymlink。ここに顧客名・案件名・ホスト名などの業務固有名詞を書かない（判定と退避先は dotfiles の README）。

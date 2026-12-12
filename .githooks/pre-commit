@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# 公開リポジトリに業務語が入るのを、コミットの時点で止める。
+# 業務語の一覧は git 管理外の ~/.claude/local/ngwords.txt（1行1パターン、拡張正規表現）。
+# 一覧が無い環境（クラウドのセッション等）では何もしない。
+set -euo pipefail
+
+ngwords="${HOME}/.claude/local/ngwords.txt"
+[ -f "$ngwords" ] || exit 0
+
+# 空行とコメント行が残ると全行に一致してしまうので除く
+patterns="$(mktemp)"
+trap 'rm -f "$patterns"' EXIT
+grep -vE '^[[:space:]]*(#|$)' "$ngwords" > "$patterns" || true
+[ -s "$patterns" ] || exit 0
+
+mapfile -d '' files < <(git diff --cached --name-only --diff-filter=ACMR -z)
+[ "${#files[@]}" -gt 0 ] || exit 0
+
+if git grep --cached -n -I -i -E -f "$patterns" -- "${files[@]}"; then
+  echo "pre-commit: 上の行に ~/.claude/local/ngwords.txt の業務語が入っています。消すか <placeholder> にしてからコミットしてください。" >&2
+  exit 1
+fi

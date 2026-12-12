@@ -43,4 +43,7 @@
 ### 常時読み込まれる CLAUDE.md の整理
 - [x] #22 CLAUDE.md を公式ベストプラクティスに照らし、既定の振る舞いと重なるルールや矛盾を削る → [.claude/CLAUDE.md](../../.claude/CLAUDE.md)
 
+### ルールの機械的な強制
+- [x] #24 .envの読み込みとsudoをdenyルールで止め、業務語チェックをpre-commitフックにしてCLAUDE.mdから手順を消す → [scripts/merge_claude_settings.py](../../scripts/merge_claude_settings.py)
+
 ## 完了（archives/へ移動済み）
