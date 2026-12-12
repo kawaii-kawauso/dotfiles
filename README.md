@@ -86,7 +86,7 @@ skill / command 側にはこう書きます:
 前提: `git` と `bash` が使えること。追加の権限設定は不要です。
 
 ```bash
-git clone https://github.com/tanajin0609/dotfiles.git ~/dotfiles   # クローン先はどこでもよい
+git clone https://github.com/kawaii-kawauso/dotfiles.git ~/dotfiles   # クローン先はどこでもよい
 cd ~/dotfiles
 ./install.sh
 ```
