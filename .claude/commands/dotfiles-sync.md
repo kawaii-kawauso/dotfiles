@@ -62,7 +62,7 @@ git diff -- .claude/commands .claude/skills .claude/CLAUDE.md templates self-wor
 
 1. 変更内容を要約してユーザーに提示する
 2. 適切なコミットメッセージ案を提示する
-3. push はもちろん commit も、必ずユーザーの確認を取ってから実行する。このリポジトリは公開リモートに push されるため、業務ドメインが混入した変更を無断で確定させると取り消しが効かない（CLAUDE.md「業務ドメインを混入させない」参照。`self-work`配下は特に業務ドメイン混入リスクが高いため、コミット前に必ず`grep -rniEf ~/.claude/local/ngwords.txt`を実行する）
+3. push はもちろん commit も、必ずユーザーの確認を取ってから実行する。このリポジトリは公開リモートに push されるため、業務ドメインが混入した変更を無断で確定させると取り消しが効かない（README「共有する範囲 — 業務ドメインを混入させない」参照。`self-work`配下は特に業務ドメイン混入リスクが高いため、コミット前に必ず`grep -rniEf ~/.claude/local/ngwords.txt`を実行する）
 4. 承認が得られたら `git add .claude/commands .claude/skills .claude/CLAUDE.md templates self-work install.sh README.md && git commit -m "<メッセージ>"`、
    その後 push するかを改めて確認してから `git push` する
 
