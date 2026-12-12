@@ -45,5 +45,6 @@
 
 ### ルールの機械的な強制
 - [x] #24 .envの読み込みとsudoをdenyルールで止め、業務語チェックをpre-commitフックにしてCLAUDE.mdから手順を消す → [scripts/merge_claude_settings.py](../../scripts/merge_claude_settings.py)
+- [x] #25 業務語一覧の正規表現が壊れているとき、pre-commitフックが素通りせず止まるようにする → [.githooks/pre-commit](../../.githooks/pre-commit)
 
 ## 完了（archives/へ移動済み）
