@@ -16,7 +16,18 @@ grep -vE '^[[:space:]]*(#|$)' "$ngwords" > "$patterns" || true
 mapfile -d '' files < <(git diff --cached --name-only --diff-filter=ACMR -z)
 [ "${#files[@]}" -gt 0 ] || exit 0
 
-if git grep --cached -n -I -i -E -f "$patterns" -- "${files[@]}"; then
-  echo "pre-commit: 上の行に ~/.claude/local/ngwords.txt の業務語が入っています。消すか <placeholder> にしてからコミットしてください。" >&2
-  exit 1
-fi
+# git grep の終了コードは 0=一致あり 1=一致なし それ以外=エラー（一覧の正規表現が壊れている等）。
+# エラーを一致なしと同じに扱うと業務語が素通りするので、エラーでも止める。
+status=0
+git grep --cached -n -I -i -E -f "$patterns" -- "${files[@]}" || status=$?
+case "$status" in
+  0)
+    echo "pre-commit: 上の行に ~/.claude/local/ngwords.txt の業務語が入っています。消すか <placeholder> にしてからコミットしてください。" >&2
+    exit 1
+    ;;
+  1) ;;
+  *)
+    echo "pre-commit: ~/.claude/local/ngwords.txt でチェックできませんでした（git grep の終了コード ${status}）。一覧の正規表現を直してからコミットしてください。" >&2
+    exit 1
+    ;;
+esac
