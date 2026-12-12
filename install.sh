@@ -49,6 +49,17 @@ for f in server.js index.html README.md tests; do
   link "${DOTFILES_DIR}/today-todo/viewer/${f}" "${PROJECTS_DIR}/today-todo/viewer/${f}"
 done
 
+# 公開リポジトリへの業務語混入をコミット時に止めるフック（.githooks/pre-commit）を有効にする
+git -C "$DOTFILES_DIR" config core.hooksPath .githooks
+echo "set: git core.hooksPath = .githooks (${DOTFILES_DIR})"
+
+# ~/.claude/settings.json は共有せずマシンごとに持つ。共通の deny ルールだけを足し込む
+if command -v python3 >/dev/null 2>&1; then
+  python3 "${DOTFILES_DIR}/scripts/merge_claude_settings.py"
+else
+  echo "note: python3 が無いため ~/.claude/settings.json への deny ルール追加を飛ばしました（claude-settings/user-settings.json を手で足してください）"
+fi
+
 echo "done."
 
 # today-todo-viewer を使うための前提を確かめ、足りないものだけを案内する
