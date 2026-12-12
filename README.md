@@ -164,6 +164,14 @@ git push
 同じ手順（クローン → `install.sh` または `install.ps1` 実行）を行うだけで、
 同じ commands/skills/CLAUDE.md をそこでも使えるようになります。
 
+## claude.ai で使う（プラグイン）
+
+claude.ai（チャット・Cowork）には `~/.claude` の symlink が届かないため、このリポジトリをプラグインのマーケットプレイスとして読み込ませる。
+
+- 追加: claude.ai の Customize > Plugins > Add > Add marketplace に `kawaii-kawauso/dotfiles` を入れ、`dotfiles` プラグインを追加する。Sync automatically をオンにすると push がそのまま反映される
+- 載るスキル: `.claude-plugin/plugin.json` の `skills` に列挙したものだけ。手元のパス（`~/projects`・`~/.claude/` 配下）や手元のツールに依存するスキルは載せない。新しい skill がどこでも動くなら、ここにも足す
+- commands・agents は載せていない（チャットは agents を読み込まない）
+
 ## 元に戻したい場合
 
 ```bash

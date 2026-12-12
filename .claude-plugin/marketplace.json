@@ -1,0 +1,14 @@
+{
+  "name": "dotfiles",
+  "description": "dotfilesのスキルをclaude.aiで使うためのマーケットプレイス",
+  "owner": {
+    "name": "kawaii-kawauso"
+  },
+  "plugins": [
+    {
+      "name": "dotfiles",
+      "source": "./",
+      "description": "dotfilesの自作・同梱スキルのうち、手元PCに依存せずclaude.aiやクラウドでも動くもの"
+    }
+  ]
+}
