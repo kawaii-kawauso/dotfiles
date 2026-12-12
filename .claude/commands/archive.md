@@ -3,8 +3,8 @@ name: archive
 description: |
   dev系サブプロジェクト（docs/specs/ あり）の docs/changes/<change-name>/ を対象に、実装・
   ドキュメント管理（checklist.md・specs/README.md・decisions.md・proposal.md）が完了しているかを検証したうえで
-  docs/changes/archives/ へ移動する。directry-rules.md 1章で「未実装コマンド」とされていた
-  /archive の実装。完了の最終判断は常にユーザーが行い、コマンドは事実確認と移動作業だけを担う。
+  docs/changes/archives/ へ移動する。
+  完了の最終判断は常にユーザーが行い、コマンドは事実確認と移動作業だけを担う。
   「このchangeをアーカイブして」「完了したものをまとめてアーカイブして」と言われたときに使う。
   ops系サブプロジェクトの yyyymmdd-<slug>/ は対象外（directry-rules.md 5章の既存フローに従う）。
 ---

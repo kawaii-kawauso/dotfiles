@@ -12,7 +12,7 @@ description: |
 # /init-change — 変更ディレクトリ初期化
 
 `docs/changes/<version>-<type>-<短い説明>-<日付>/` を新規作成し、`proposal.md`・`components.md`・`decisions.md`・`checklist.md`・`specs/`（delta spec用）の雛形を用意する。
-`/explore` → `/todo-propose` の前段、または `/todo-propose` を使わず手動で変更作業を始める際に使う。
+`/todo-propose` の前段、または `/todo-propose` を使わず手動で変更作業を始める際に使う。
 どちらの経路でも `docs/tasks/backlog.md` への追記は本コマンド内で必ず行う（省略不可。`directry-rules.md` 4.3・4.4）。
 詳細ルールは `self-work/directry-rules/directry-rules.md` の1章・4章（特に4.1・4.4）を参照。
 バージョン増分の判断は `semver` skill を使う。
@@ -93,8 +93,6 @@ description: |
 - `docs/specs/`（正式spec）は `/init-change` の時点では変更しない。実装フェーズで直接更新し、
   その差分を `specs/` に unified diff で残す（`directry-rules.md` 4.2）。
 - `specs/`（delta spec）は `README.md`（索引と生成手順の雛形）付きで作成する。
-  2026-08-17 改定以前は「空ディレクトリのまま作成し、中身は `/apply` 工程で生成する」としていたが、
-  `/apply` が未実装のため delta spec が一件も書かれない状態を招いたので撤回した。
   **未実装コマンドに責務を預けない**（`directry-rules.md` 4.2）。
 - バージョン確定時にディレクトリ名（バージョン部分）が変わる場合は、他ドキュメントからの
   相対リンク・パス参照を全文検索して更新する。番号を含む識別子は変更コストが高いため、
