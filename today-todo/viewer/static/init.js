@@ -270,6 +270,7 @@ async function init() {
   bindSessionLogQuote(sessionLogView);
 
   setupNotifyButton();
+  setupLaunchDialog();
   document.getElementById('bulkLaunchOpenBtn').addEventListener('click', openBulkLaunchDialog);
   document.getElementById('bulkLaunchSubmit').addEventListener('click', submitBulkLaunch);
   document.getElementById('bulkLaunchCloseBtn').addEventListener('click', () => document.getElementById('bulkLaunchDialog').close());

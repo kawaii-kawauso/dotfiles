@@ -406,6 +406,7 @@
   }
 
   .field { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+  .field[hidden] { display: none; }
   .field-label { font-size: var(--fs-xs); font-weight: 600; color: var(--ink-sub); }
   .field-error { font-size: var(--fs-xs); color: var(--state-blocked); }
   .input-hint { font-size: var(--fs-xs); color: var(--ink-mute); }
@@ -640,7 +641,7 @@
   }
   .column-header {
     display: flex; flex-direction: column; gap: 5px;
-    padding: 12px 84px 10px 6px; cursor: grab;
+    padding: 12px 112px 10px 6px; cursor: grab;
   }
   .column-wrap.column-dragging { opacity: .5; }
   .column-wrap[hidden] { display: none; }
@@ -731,7 +732,7 @@
   .group-card.done { box-shadow: none; background: transparent; }
   .group-card.done .stripe { opacity: .4; }
   .group-card.done .card-title { color: var(--ink-mute); text-decoration: line-through; }
-  .card-head { display: flex; flex-direction: column; gap: 1px; padding-right: 84px; }
+  .card-head { display: flex; flex-direction: column; gap: 1px; padding-right: 114px; }
   .card-match {
     margin-top: 4px; font-size: var(--fs-xs); color: var(--ink-sub);
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -942,6 +943,8 @@
   #modalCommentList .modal-comment.is-claude { align-self: flex-start; background: color-mix(in srgb, var(--accent) 14%, var(--raised)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
   .modal-comment-form { display: flex; flex-direction: column; gap: 10px; }
   .modal-comment-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  #launchDialog .modal-box { width: min(560px, 92vw); }
+  .launch-form-actions { display: flex; gap: 8px; justify-content: flex-end; }
   .launch-select { font-size: var(--fs-xs); max-width: 9em; }
   #modalCommentInput.drag-over { outline: 2px dashed var(--accent); }
   .modal-task-form { display: flex; gap: 8px; align-items: flex-end; margin: 4px 0 16px; padding: 0 20px; }

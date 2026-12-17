@@ -703,6 +703,12 @@ function buildColumnActions(column, colIndex) {
   refreshBtn.dataset.focusKey = `column-refresh:${column.name}`;
   refreshBtn.addEventListener('click', () => refreshColumn(column.name));
 
+  const launchBtn = buildIconButton('send', `${column.name} でセッションを起動`, 'sm');
+  launchBtn.dataset.tip = 'セッション起動';
+  launchBtn.dataset.focusKey = `column-launch:${column.name}`;
+  launchBtn.addEventListener('click', () => openColumnLaunchDialog(column.name));
+
+  actions.appendChild(launchBtn);
   actions.appendChild(refreshBtn);
   actions.appendChild(menuBtn);
   actions.appendChild(newCardBtn);

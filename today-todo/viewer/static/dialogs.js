@@ -704,6 +704,7 @@ async function loadLaunchSettingsOverride() {
   resetLaunchSelects('modal');
   resetLaunchSelects('sessionLog');
   resetLaunchSelects('chat');
+  resetLaunchSelects('dialog');
 }
 
 function resetLaunchSelects(prefix) {

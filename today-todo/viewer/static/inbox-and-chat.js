@@ -386,6 +386,12 @@ function openChatDialog() {
   document.getElementById('chatInput').focus();
 }
 
+async function showChatSession(jobId) {
+  chatLogView.jobId = jobId;
+  if (document.getElementById('chatDialog').open) await refreshChat();
+  else openChatDialog();
+}
+
 function setChatBusy(busy) {
   document.getElementById('chatSendBtn').disabled = busy;
   document.getElementById('chatNewSessionBtn').disabled = busy;

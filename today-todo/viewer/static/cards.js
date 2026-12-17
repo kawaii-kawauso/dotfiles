@@ -225,6 +225,11 @@ function buildCardActions(column, group, orderPosition) {
     statusBtn.setAttribute('aria-label', describeStatusButton(group, `${main} `));
     statusBtn.addEventListener('click', () => setGroupStatus(group, nextTodayToggleStatus(group)));
     actions.appendChild(statusBtn);
+    const launchBtn = buildIconButton('send', `${main} のセッションを起動`, 'sm');
+    launchBtn.dataset.tip = 'セッション起動';
+    launchBtn.dataset.focusKey = `card-launch:${group.id}`;
+    launchBtn.addEventListener('click', () => openCardLaunchDialog(column, group));
+    actions.appendChild(launchBtn);
   }
   actions.appendChild(starBtn);
   if (!group.done) {
@@ -785,6 +790,16 @@ function buildModalTaskRow(column, group, task) {
       openRelatedDocs(changeDoc || sourcePath, workDoc && workDoc[0].replace(/\/[^/]+$/, ''), sourcePath);
     });
     actions.appendChild(relatedBtn);
+  }
+
+  if (!task.done) {
+    const launchBtn = buildIconButton('send', 'このタスクでセッションを起動', 'sm');
+    launchBtn.dataset.shortLabel = '起動';
+    launchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openTaskLaunchDialog(column, group, task);
+    });
+    actions.appendChild(launchBtn);
   }
 
   const quoteBtn = document.createElement('button');

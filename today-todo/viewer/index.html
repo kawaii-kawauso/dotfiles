@@ -610,6 +610,40 @@
   </div>
 </dialog>
 
+<dialog id="launchDialog" class="app-dialog" aria-labelledby="launchDialogTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-header-text">
+        <h2 id="launchDialogTitle">セッション起動</h2>
+        <p id="launchDialogTarget" class="input-hint"></p>
+      </div>
+      <div class="modal-header-actions">
+        <button id="launchDialogCloseBtn" type="button" class="btn btn-icon" aria-label="閉じる（Esc）" data-tip="閉じる（Esc）"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="new-card-form">
+      <div class="field" id="launchCwdField" hidden>
+        <label for="launchCwdSelect" class="field-label">サブプロジェクト</label>
+        <select id="launchCwdSelect"></select>
+      </div>
+      <div class="field">
+        <label for="launchText" class="field-label">依頼文</label>
+        <textarea id="launchText" rows="6" data-skill-suggest aria-describedby="launchTextHint"></textarea>
+        <span class="input-hint" id="launchTextHint"><kbd data-mod-key>Ctrl</kbd>+<kbd>Enter</kbd> で「起動」</span>
+      </div>
+      <div class="launch-form-actions">
+        <select id="dialogLaunchModel" class="launch-select" aria-label="起動するmodel" data-tip="起動するmodel">
+          <option value="">model: 既定</option><option value="opus">opus</option><option value="sonnet">sonnet</option><option value="haiku">haiku</option><option value="fable">fable</option>
+        </select>
+        <select id="dialogLaunchEffort" class="launch-select" aria-label="起動するeffort" data-tip="起動するeffort">
+          <option value="">effort: 既定</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option><option value="xhigh">xhigh</option><option value="max">max</option>
+        </select>
+        <button id="launchSubmit" type="button" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5z"/></svg><span>起動</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="inboxMoveDialog" class="app-dialog" aria-labelledby="inboxMoveDialogTitle">
   <div class="modal-box">
     <div class="modal-header">
@@ -675,6 +709,7 @@
 <script src="/static/card-sessions.js"></script>
 <script src="/static/dialogs.js"></script>
 <script src="/static/inbox-and-chat.js"></script>
+<script src="/static/launch-dialog.js"></script>
 <script src="/static/init.js"></script>
 </body>
 </html>
