@@ -39,7 +39,7 @@ test('チャットの記録を古い順に状態付きで返し、ジョブが�
   const { server, jobsDir } = await startWithJobs(fixture);
   try {
     const empty = await (await fetch(`${server.baseUrl}/api/chat`)).json();
-    assert.deepEqual(empty, { sessions: [], defaultCwd: fixture.root });
+    assert.deepEqual(empty, { sessions: [], suggestions: [], defaultCwd: fixture.root });
     writeJobState(jobsDir, 'aaa111', { state: 'blocked', cwd: '/x', createdAt: '2026-01-01T00:00:00.000Z' });
     fs.writeFileSync(path.join(fixture.dataDir, 'chat-sessions.json'), JSON.stringify([
       { jobId: 'aaa111', cwd: '/x', launchedAt: '2026-01-01T00:00:00.000Z' },

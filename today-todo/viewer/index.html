@@ -590,6 +590,7 @@
         <button id="chatDialogCloseBtn" type="button" class="btn btn-icon" aria-label="閉じる（Esc）" data-tip="閉じる（Esc）"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
     </div>
+    <div class="chat-columns">
     <div class="chat-body">
       <div id="chatSessionTabs" class="session-tabs" role="tablist" aria-label="セッション" hidden></div>
       <div id="chatLog" class="session-log-list chat-log"></div>
@@ -606,6 +607,13 @@
         <button id="chatSendBtn" type="button" class="btn btn-primary" aria-label="Claudeに依頼" data-tip="選択中のタブのセッションへ送信"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5z"/></svg><span>Claude</span></button>
         <button id="chatNewSessionBtn" type="button" class="btn btn-secondary" aria-label="新規セッションで依頼" data-tip="新しいセッションを起動して依頼"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4.5-7-7-4.5z"/></svg><span>New Session</span></button>
       </div>
+    </div>
+    <section class="chat-suggestions" aria-labelledby="chatSuggestionTitle">
+      <h3 id="chatSuggestionTitle">タスク候補</h3>
+      <span id="chatSuggestionStatus" class="input-hint" role="status"></span>
+      <p id="chatSuggestionEmpty" class="input-hint">話した内容から、タスクの候補がここに溜まります</p>
+      <ul id="chatSuggestionList"></ul>
+    </section>
     </div>
   </div>
 </dialog>
@@ -709,6 +717,7 @@
 <script src="/static/card-sessions.js"></script>
 <script src="/static/dialogs.js"></script>
 <script src="/static/inbox-and-chat.js"></script>
+<script src="/static/chat-suggestions.js"></script>
 <script src="/static/launch-dialog.js"></script>
 <script src="/static/init.js"></script>
 </body>

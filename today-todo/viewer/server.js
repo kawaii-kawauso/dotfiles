@@ -14,6 +14,7 @@ const {
   launchBackground,
   runClaudeQuietly,
   splitRequest,
+  suggestTasks,
   pendingQuestionsOf,
   detectCliVersion,
   cliVersion,
@@ -52,6 +53,7 @@ const SKILL_CWD = process.env.VIEWER_SKILL_CWD
   : path.join(os.homedir(), '.claude');
 const SKILL_SESSIONS_PATH = path.join(DATA_DIR, 'skill-sessions.json');
 const CHAT_SESSIONS_PATH = path.join(DATA_DIR, 'chat-sessions.json');
+const CHAT_SUGGESTIONS_PATH = path.join(DATA_DIR, 'chat-suggestions.json');
 const TODO_IMPORT_SESSION_PATH = path.join(DATA_DIR, 'todo-import-session.json');
 const COLUMN_ORDER_PATH = path.join(DATA_DIR, 'column-order.json');
 const COLUMN_FAVORITES_PATH = path.join(DATA_DIR, 'column-favorites.json');
@@ -1463,6 +1465,25 @@ function writeChatSessions(sessions) {
   writeFileAtomic(CHAT_SESSIONS_PATH, JSON.stringify(sessions));
 }
 
+function readChatSuggestions() {
+  const suggestions = readDataJson(CHAT_SUGGESTIONS_PATH, []);
+  return Array.isArray(suggestions) ? suggestions : [];
+}
+
+function writeChatSuggestions(suggestions) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  writeFileAtomic(CHAT_SUGGESTIONS_PATH, JSON.stringify(suggestions));
+}
+
+function readRecentConversation(jobId, message) {
+  const transcriptPath = resolveTranscriptPath(jobId);
+  if (!transcriptPath) return [];
+  return parseTranscriptEntriesCached(transcriptPath)
+    .filter((e) => e.kind === 'text' && !e.text.includes(message))
+    .slice(-6)
+    .map((e) => ({ role: e.role, text: truncate(e.text, 500) }));
+}
+
 function readTodoImportSession() {
   return readDataJson(TODO_IMPORT_SESSION_PATH, null);
 }
@@ -2285,6 +2306,23 @@ ROUTES['POST /api/tasks/edit'] = async (req, res, url) => {
     return sendJson(res, 200, { ok: true, sourceUpdated });
 };
 
+function resolveBacklogTarget(columnName, backlogPath) {
+  const targetDir = resolveLaunchCwd(columnName, '');
+  if (!targetDir) return { error: 'no matching project directory', columnName };
+  const targets = listBacklogTargets(targetDir);
+  if (!targets.length) return { error: 'source backlog.md not found', targets };
+  const sourcePath = targets.length === 1 && !backlogPath ? targets[0] : backlogPath;
+  return targets.includes(sourcePath) ? { sourcePath } : { error: 'backlogPath required', targets };
+}
+
+// 当日の todo ファイルの列を backlog.md から作り直す。ファイルが無ければ何もせず false を返す。
+function mirrorColumn(file, columnName) {
+  const aggPath = path.join(TODO_DIR, file);
+  if (!fs.existsSync(aggPath)) return false;
+  writeFileAtomic(aggPath, syncColumnSection(fs.readFileSync(aggPath, 'utf-8'), columnName, resolveLaunchCwd(columnName, '')).md);
+  return true;
+}
+
 ROUTES['POST /api/cards'] = async (req, res, url) => {
     const payload = await readJsonBody(req);
     const { file, columnName, text, createProject } = payload;
@@ -2306,18 +2344,9 @@ ROUTES['POST /api/cards'] = async (req, res, url) => {
 
     let sourcePath = backlogPath;
     if (!projectDir) {
-      const targetDir = resolveLaunchCwd(columnName, '');
-      if (!targetDir) {
-        return sendJson(res, 400, { error: 'no matching project directory', columnName });
-      }
-      const targets = listBacklogTargets(targetDir);
-      if (!targets.length) {
-        return sendJson(res, 400, { error: 'source backlog.md not found', targets });
-      }
-      if (targets.length === 1 && !backlogPath) [sourcePath] = targets;
-      if (!targets.includes(sourcePath)) {
-        return sendJson(res, 400, { error: 'backlogPath required', targets });
-      }
+      const target = resolveBacklogTarget(columnName, backlogPath);
+      if (target.error) return sendJson(res, 400, target);
+      sourcePath = target.sourcePath;
     }
 
     const splitTasks = normalizeSplitTasks(await splitRequest(text.trim()));
@@ -2330,11 +2359,7 @@ ROUTES['POST /api/cards'] = async (req, res, url) => {
 
     if (splitTasks) {
       const cards = appendSplitTasks(sourcePath, splitTasks, text.trim(), !!projectDir);
-      if (mirroredToAggregate) {
-        const columnDir = resolveLaunchCwd(columnName, '');
-        writeFileAtomic(aggPath, syncColumnSection(fs.readFileSync(aggPath, 'utf-8'), columnName, columnDir).md);
-      }
-      return sendJson(res, 200, { cards, split: true, mirroredToAggregate });
+      return sendJson(res, 200, { cards, split: true, mirroredToAggregate: mirrorColumn(file, columnName) });
     }
 
     const srcMd = fs.readFileSync(sourcePath, 'utf-8');
@@ -2421,7 +2446,9 @@ ROUTES['POST /api/sessions/create'] = async (req, res, url) => {
 
 ROUTES['GET /api/chat'] = async (req, res, url) => {
     const sessions = readChatSessions().map((s) => ({ cwd: s.cwd || null, ...sessionInfoFor({ jobId: s.jobId }), launchedAt: s.launchedAt || null }));
-    return sendJson(res, 200, { sessions, defaultCwd: PROJECTS_ROOT });
+    const suggestions = readChatSuggestions().filter((s) => s.status === 'open').reverse()
+      .map(({ id, jobId, title, steps, column }) => ({ id, jobId, title, steps, column }));
+    return sendJson(res, 200, { sessions, suggestions, defaultCwd: PROJECTS_ROOT });
 };
 
 ROUTES['POST /api/chat/close'] = async (req, res, url) => {
@@ -2432,6 +2459,68 @@ ROUTES['POST /api/chat/close'] = async (req, res, url) => {
     // rmしないのは、閉じた後もセッション一覧からログを見られるようにするため。
     await runClaudeQuietly(['stop', payload.jobId]);
     writeChatSessions(sessions.filter((s) => s.jobId !== payload.jobId));
+    writeChatSuggestions(readChatSuggestions().filter((s) => s.jobId !== payload.jobId));
+    return sendJson(res, 200, {});
+};
+
+ROUTES['POST /api/chat/suggestions'] = async (req, res, url) => {
+    const payload = await readJsonBody(req);
+    const { jobId, file } = payload;
+    const message = typeof payload.text === 'string' ? payload.text.trim() : '';
+    if (typeof jobId !== 'string' || !message || !isValidTodoFile(file)) return sendJson(res, 400, { error: 'invalid payload' });
+    const isChatSession = () => readChatSessions().some((s) => s.jobId === jobId);
+    if (!isChatSession()) return sendJson(res, 404, { error: 'session not found' });
+    const boardPath = path.join(TODO_DIR, file);
+    const columns = fs.existsSync(boardPath) ? parseBoard(fs.readFileSync(boardPath, 'utf-8')).columns.map((c) => c.name) : [];
+    const knownTitles = () => readChatSuggestions().filter((s) => s.jobId === jobId).map((s) => s.title);
+    const extracted = await suggestTasks({ columns, known: knownTitles(), context: readRecentConversation(jobId, message), message });
+    // 待つ間にタブが閉じられていたら、消したはずの候補を復活させない。
+    if (!Array.isArray(extracted) || !isChatSession()) return sendJson(res, 200, { added: 0 });
+    const known = new Set(knownTitles());
+    const added = [];
+    for (const raw of extracted) {
+      const [task] = normalizeSplitTasks([raw]) || [];
+      if (!task || known.has(task.title)) continue;
+      known.add(task.title);
+      added.push({
+        id: crypto.randomUUID(), jobId, ...task, column: columns.includes(raw.column) ? raw.column : '', source: message, status: 'open',
+      });
+    }
+    if (added.length) writeChatSuggestions([...readChatSuggestions(), ...added]);
+    return sendJson(res, 200, { added: added.length });
+};
+
+// 見つからない・処理済みなら応答まで済ませて null を返す。
+function findOpenSuggestion(res, id) {
+  const suggestion = readChatSuggestions().find((s) => s.id === id);
+  if (suggestion && suggestion.status === 'open') return suggestion;
+  sendJson(res, suggestion ? 409 : 404, { error: suggestion ? 'already handled' : 'not found' });
+  return null;
+}
+
+function setSuggestionStatus(id, status) {
+  writeChatSuggestions(readChatSuggestions().map((s) => (s.id === id ? { ...s, status } : s)));
+}
+
+ROUTES['POST /api/chat/suggestions/accept'] = async (req, res, url) => {
+    const payload = await readJsonBody(req);
+    const { id, file, title, column, backlogPath } = payload;
+    if (!isValidTodoFile(file) || typeof column !== 'string' || !column) return sendJson(res, 400, { error: 'invalid payload' });
+    const suggestion = findOpenSuggestion(res, id);
+    if (!suggestion) return;
+    const tasks = normalizeSplitTasks([{ title, steps: suggestion.steps }]);
+    if (!tasks) return sendJson(res, 400, { error: 'invalid payload' });
+    const target = resolveBacklogTarget(column, backlogPath);
+    if (target.error) return sendJson(res, 400, target);
+    const cards = appendSplitTasks(target.sourcePath, tasks, suggestion.source, false);
+    setSuggestionStatus(id, 'added');
+    return sendJson(res, 200, { cards, mirroredToAggregate: mirrorColumn(file, column) });
+};
+
+ROUTES['POST /api/chat/suggestions/dismiss'] = async (req, res, url) => {
+    const { id } = await readJsonBody(req);
+    if (!findOpenSuggestion(res, id)) return;
+    setSuggestionStatus(id, 'dismissed');
     return sendJson(res, 200, {});
 };
 
@@ -2458,6 +2547,7 @@ ROUTES['POST /api/sessions/reply'] = async (req, res, url) => {
       const chatSessions = readChatSessions();
       if (chatSessions.some((s) => s.jobId === payload.jobId)) {
         writeChatSessions(chatSessions.map((s) => (s.jobId === payload.jobId ? { ...s, jobId: reply.body.jobId } : s)));
+        writeChatSuggestions(readChatSuggestions().map((s) => (s.jobId === payload.jobId ? { ...s, jobId: reply.body.jobId } : s)));
       }
     }
     return sendJson(res, reply.status, reply.body);

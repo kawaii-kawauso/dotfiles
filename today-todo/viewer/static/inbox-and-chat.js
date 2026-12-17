@@ -348,6 +348,7 @@ function renderChat() {
     chatLogView.session = null;
     chatLogView.renderedKeys = null;
     renderSessionLogMessage(chatLogView, '下の欄から依頼すると新しいセッションを起動します', null);
+    renderChatSuggestions();
     return;
   }
   if (chatLogView.session && chatLogView.session.jobId !== selected.jobId) {
@@ -356,6 +357,7 @@ function renderChat() {
   }
   chatLogView.jobId = selected.jobId;
   chatLogView.session = selected;
+  renderChatSuggestions();
   fetchAndRenderSessionLog(chatLogView, selected);
 }
 
@@ -365,6 +367,7 @@ async function refreshChat() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     chatSessions = data.sessions;
+    chatSuggestions = data.suggestions;
     const cwdInput = document.getElementById('chatCwdInput');
     if (!cwdInput.value) cwdInput.value = data.defaultCwd;
   } catch (err) {
@@ -415,6 +418,7 @@ async function launchChatSession() {
   }
   input.value = '';
   chatLogView.jobId = response.data.jobId;
+  suggestTasksFromMessage(response.data.jobId, text);
   await refreshChat();
 }
 
@@ -444,11 +448,14 @@ async function sendChatMessage() {
   }
   input.value = '';
   chatLogView.jobId = response.data.jobId;
+  suggestTasksFromMessage(response.data.jobId, text);
   await refreshChat();
 }
 
 async function closeChatSession(jobId) {
-  if (!confirm('このセッションを停止してタブを閉じますか？（ログはセッション一覧に残ります）')) return;
+  const openCount = suggestionsOf(jobId).length;
+  const lostNote = openCount ? `\n未追加のタスク候補 ${openCount}件も消えます。` : '';
+  if (!confirm(`このセッションを停止してタブを閉じますか？（ログはセッション一覧に残ります）${lostNote}`)) return;
   const response = await postJson('/api/chat/close', { jobId });
   if (!response.ok && response.status !== 404) {
     showFailureToast(`セッションを閉じられませんでした: ${formatFailureReason(response)}`, () => closeChatSession(jobId));

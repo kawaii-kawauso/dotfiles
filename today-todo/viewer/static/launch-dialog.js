@@ -100,6 +100,7 @@ async function submitLaunchDialog() {
   }
   if (isSameRequest) dialog.close();
   showToast(`セッションを起動しました（id: ${response.data.jobId}）`);
+  suggestTasksFromMessage(response.data.jobId, text);
   await showChatSession(response.data.jobId);
 }
 
