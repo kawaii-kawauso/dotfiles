@@ -277,6 +277,7 @@ function submitNewCard() {
   const textInput = document.getElementById('newCardTextInput');
   const columnName = columnInput.value.trim();
   const text = textInput.value.trim();
+  if (document.getElementById('newCardSubmit').disabled) return;
   if (!columnName) showFieldError(columnInput, '列（プロジェクト）を入力してください');
   if (!text) showFieldError(textInput, '内容を入力してください');
   if (!columnName || !text) {
@@ -310,8 +311,27 @@ async function refreshNewCardBacklogTargets() {
   document.getElementById('newCardProjectField').hidden = !(columnName && response && response.ok && targets.length === 0);
 }
 
+function setNewCardBusy(busy) {
+  const submit = document.getElementById('newCardSubmit');
+  submit.disabled = busy;
+  submit.setAttribute('aria-busy', String(busy));
+  document.getElementById('newCardTextHint').hidden = busy;
+  document.getElementById('newCardBusyHint').textContent = busy ? 'タスクに分割中…' : '';
+}
+
+function describeAddedCards({ cards, split }) {
+  if (!split) return '分割できなかったため、1件のまま追加しました';
+  return cards.length > 1 ? `${cards.length}件に分けて追加しました` : 'カードを追加しました';
+}
+
 async function addCard(file, columnName, text, backlogPath, createProject) {
-  const response = await runOwnBoardWrite(file, () => postJson('/api/cards', { file, columnName, text, backlogPath, createProject }));
+  setNewCardBusy(true);
+  let response;
+  try {
+    response = await runOwnBoardWrite(file, () => postJson('/api/cards', { file, columnName, text, backlogPath, createProject }));
+  } finally {
+    setNewCardBusy(false);
+  }
   if (!response.ok) {
     showFailureToast(`カード追加に失敗しました: ${formatFailureReason(response)}`, () => addCard(file, columnName, text, backlogPath, createProject));
     return;
@@ -324,9 +344,9 @@ async function addCard(file, columnName, text, backlogPath, createProject) {
   if (textInput.value.trim() === text) textInput.value = '';
   if (response.data.mirroredToAggregate) {
     if (file === currentFile) await loadBoard(currentFile);
-    showToast('カードを追加しました');
+    showToast(describeAddedCards(response.data));
   } else {
-    showToast('元のtodo.mdにカードを追加しました（このボードへの反映は次回のtodo-import実行後になります）');
+    showToast(`${describeAddedCards(response.data)}（このボードへの反映は次回のtodo-import実行後になります）`);
   }
 }
 

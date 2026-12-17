@@ -667,6 +667,40 @@ function renderModalRatio() {
   document.getElementById('modalProgressFill').style.width = `${Math.round(ratio * 100)}%`;
 }
 
+function buildTaskSteps(task) {
+  const file = currentFile;
+  const list = document.createElement('ul');
+  list.className = 'task-steps';
+  list.setAttribute('aria-label', '手順');
+  // 行のクリックはタスク自体の完了を切り替えるため、手順の操作を行へ伝えない。
+  list.addEventListener('click', (e) => e.stopPropagation());
+  task.steps.forEach((step, index) => {
+    const item = document.createElement('li');
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = step.done;
+    checkbox.addEventListener('change', async () => {
+      const done = checkbox.checked;
+      checkbox.disabled = true;
+      const response = await postJson('/api/steps', { file, taskId: task.id, index, text: step.text, done });
+      checkbox.disabled = false;
+      if (response.ok) {
+        step.done = done;
+        return;
+      }
+      checkbox.checked = step.done;
+      showFailureToast(`手順の更新に失敗しました: ${formatFailureReason(response)}`, () => checkbox.click());
+    });
+    const text = document.createElement('span');
+    text.textContent = step.text;
+    label.append(checkbox, text);
+    item.appendChild(label);
+    list.appendChild(item);
+  });
+  return list;
+}
+
 function buildModalTaskRow(column, group, task) {
   const row = document.createElement('div');
   row.className = 'modal-task' + (task.done ? ' done' : '');
@@ -699,6 +733,7 @@ function buildModalTaskRow(column, group, task) {
   bindDocLinks(body, sourcePath);
   checkbox.setAttribute('aria-labelledby', body.id);
   main.appendChild(body);
+  if (task.steps) main.appendChild(buildTaskSteps(task));
   const actions = document.createElement('div');
   actions.className = 'task-actions';
   main.appendChild(actions);

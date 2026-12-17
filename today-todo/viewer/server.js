@@ -13,6 +13,7 @@ const {
   markWorkspaceTrusted,
   launchBackground,
   runClaudeQuietly,
+  splitRequest,
   pendingQuestionsOf,
   detectCliVersion,
   cliVersion,
@@ -703,13 +704,18 @@ function slugifyInboxTitle(title) {
   return slug || 'memo';
 }
 
-// 本文中の `[添付] <絶対パス>` のうちメモ自身の添付だけを memo.md の隣へコピーし、相対リンクに置き換える。
-function moveInboxMemo(memo, title, backlogPath) {
+function createMemoDir(backlogPath, title) {
   const inboxRoot = path.join(path.dirname(backlogPath), 'inbox');
   const base = `${formatInboxStamp(new Date())}-${slugifyInboxTitle(title)}`;
   let dir = path.join(inboxRoot, base);
   for (let n = 2; fs.existsSync(dir); n++) dir = path.join(inboxRoot, `${base}-${n}`);
   fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+// 本文中の `[添付] <絶対パス>` のうちメモ自身の添付だけを memo.md の隣へコピーし、相対リンクに置き換える。
+function moveInboxMemo(memo, title, backlogPath) {
+  const dir = createMemoDir(backlogPath, title);
 
   let ownAttachmentsDir;
   try {
@@ -1163,6 +1169,77 @@ function syncColumnSection(md, columnName, columnDir) {
   const before = lines.slice(0, start);
   if (end === lines.length && before.length && before[before.length - 1].trim() !== '') before.push('');
   return { md: [...before, ...section, ...lines.slice(end)].join('\n'), items: openCount };
+}
+
+// 区切りの ` → ` が題名にあるとビューアがそこで題名を切るため取り除く（todo-format）。1件でも題名が無ければ分割失敗として扱う。
+function normalizeSplitTasks(tasks) {
+  if (!Array.isArray(tasks) || !tasks.length) return null;
+  const normalized = tasks.map((t) => ({
+    title: normalizeTaskText(t && t.title).replace(/\s*→\s*/g, ' ').trim(),
+    steps: (t && Array.isArray(t.steps) ? t.steps : []).map(normalizeTaskText).filter(Boolean),
+  }));
+  return normalized.every((t) => t.title) ? normalized : null;
+}
+
+// 列同期は同じ見出しの行を1カードにまとめ、状態見出しはカード名に使わないため、どちらにも当たらない見出しにする。
+function uniqueCardHeading(title, used) {
+  const base = STATUS_HEADING_RE.test(title) ? `「${title}」` : title;
+  let heading = base;
+  for (let n = 2; used.has(heading); n++) heading = `${base}（${n}）`;
+  used.add(heading);
+  return heading;
+}
+
+function appendSplitTasks(backlogPath, tasks, request, isNewProject) {
+  const srcMd = fs.readFileSync(backlogPath, 'utf-8');
+  const used = new Set([...srcMd.matchAll(/^#{2,3} (.+)/gm)].map((m) => m[1].trim()));
+  const maxNum = findMaxTaskNumber(srcMd);
+  const isNumbered = maxNum > 0 || isNewProject;
+  const cards = [];
+  const blocks = tasks.map(({ title, steps }, i) => {
+    const memoPath = path.join(createMemoDir(backlogPath, title), 'memo.md');
+    const stepLines = steps.length ? ['## 手順', '', ...steps.map((s) => `- [ ] ${s}`), ''] : [];
+    writeFileAtomic(memoPath, [`# ${title}`, '', ...stepLines, '## 依頼文', '', request, ''].join('\n'));
+    const number = isNumbered ? maxNum + 1 + i : null;
+    cards.push({ number, text: title });
+    const rel = path.relative(path.dirname(backlogPath), memoPath).split(path.sep).join('/');
+    return `### ${uniqueCardHeading(title, used)}\n- [ ] ${number != null ? `#${number} ` : ''}${title} → [memo.md](${rel})`;
+  });
+  const doneAt = srcMd.search(/^## 完了/m);
+  const before = (doneAt >= 0 ? srcMd.slice(0, doneAt) : srcMd).trimEnd();
+  const after = doneAt >= 0 ? `\n${srcMd.slice(doneAt)}` : '';
+  writeFileAtomic(backlogPath, `${before ? `${before}\n\n` : ''}${blocks.join('\n\n')}\n${after}`);
+  return cards;
+}
+
+function findMemoPath(taskText) {
+  const m = taskText.match(/\]\((\/[^)]+\/docs\/tasks\/inbox\/[^/)]+\/memo\.md)\)/);
+  return m && fs.existsSync(m[1]) && isUnderProjectsRoot(m[1]) ? m[1] : null;
+}
+
+function parseSteps(md) {
+  const steps = [];
+  let inSteps = false;
+  for (const [line, content] of md.split('\n').entries()) {
+    if (/^## /.test(content)) {
+      if (inSteps) break;
+      inSteps = /^## 手順\s*$/.test(content);
+    }
+    const m = inSteps && content.match(/^- \[([ x])\] (.+)/);
+    if (m) steps.push({ line, text: m[2].trim(), done: m[1] === 'x' });
+  }
+  return steps;
+}
+
+const toPublicStep = ({ text, done }) => ({ text, done });
+
+function attachSteps(board) {
+  for (const task of board.columns.flatMap((c) => c.groups).flatMap((g) => g.tasks)) {
+    const memoPath = findMemoPath(task.text);
+    const steps = memoPath ? parseSteps(fs.readFileSync(memoPath, 'utf-8')) : [];
+    if (steps.length) task.steps = steps.map(toPublicStep);
+  }
+  return board;
 }
 
 function isUnderProjectsRoot(p) {
@@ -1966,6 +2043,7 @@ ROUTES['GET /api/board'] = async (req, res, url) => {
     board = attachSessions(board, file);
     board = attachComments(board, file);
     board = attachProjectHints(board);
+    board = attachSteps(board);
     const date = file.match(/^todo-(\d{4}-\d{2}-\d{2})\.md$/)[1];
     board.date = date;
     board.mtimeMs = fs.statSync(filePath).mtimeMs;
@@ -2210,58 +2288,97 @@ ROUTES['POST /api/tasks/edit'] = async (req, res, url) => {
 ROUTES['POST /api/cards'] = async (req, res, url) => {
     const payload = await readJsonBody(req);
     const { file, columnName, text, createProject } = payload;
-    let { backlogPath } = payload;
     const trimmed = normalizeTaskText(text);
     if (!isValidTodoFile(file) || typeof columnName !== 'string' || !trimmed) {
       return sendJson(res, 400, { error: 'invalid payload' });
     }
+    let projectDir = null;
     if (createProject) {
       const { subName } = createProject;
       if (!isValidProjectName(columnName) || (subName != null && subName !== '' && !isValidProjectName(subName))) {
         return sendJson(res, 400, { error: 'invalid project name' });
       }
-      const projectDir = path.join(PROJECTS_ROOT, columnName, subName || '');
-      backlogPath = path.join(projectDir, 'docs', 'tasks', 'backlog.md');
-      if (fs.existsSync(backlogPath)) return sendJson(res, 409, { error: 'project already exists', backlogPath });
-      copySddTemplate(projectDir);
+      projectDir = path.join(PROJECTS_ROOT, columnName, subName || '');
     }
-    const targetDir = resolveLaunchCwd(columnName, '');
-    if (!targetDir) {
-      return sendJson(res, 400, { error: 'no matching project directory', columnName });
+    const backlogPath = projectDir ? path.join(projectDir, 'docs', 'tasks', 'backlog.md') : payload.backlogPath;
+    const projectExists = () => projectDir && fs.existsSync(backlogPath);
+    if (projectExists()) return sendJson(res, 409, { error: 'project already exists', backlogPath });
+
+    let sourcePath = backlogPath;
+    if (!projectDir) {
+      const targetDir = resolveLaunchCwd(columnName, '');
+      if (!targetDir) {
+        return sendJson(res, 400, { error: 'no matching project directory', columnName });
+      }
+      const targets = listBacklogTargets(targetDir);
+      if (!targets.length) {
+        return sendJson(res, 400, { error: 'source backlog.md not found', targets });
+      }
+      if (targets.length === 1 && !backlogPath) [sourcePath] = targets;
+      if (!targets.includes(sourcePath)) {
+        return sendJson(res, 400, { error: 'backlogPath required', targets });
+      }
     }
-    const targets = listBacklogTargets(targetDir);
-    const sourcePath = targets.length === 1 && !backlogPath ? targets[0] : backlogPath;
-    if (!targets.length) {
-      return sendJson(res, 400, { error: 'source backlog.md not found', targets });
-    }
-    if (!targets.includes(sourcePath)) {
-      return sendJson(res, 400, { error: 'backlogPath required', targets });
+
+    const splitTasks = normalizeSplitTasks(await splitRequest(text.trim()));
+
+    // 分割を待つ間に他の書き込みが入りうるため、ここから応答までは await を挟まず、ファイルもここで読む。
+    if (projectExists()) return sendJson(res, 409, { error: 'project already exists', backlogPath });
+    if (projectDir) copySddTemplate(projectDir);
+    const aggPath = path.join(TODO_DIR, file);
+    const mirroredToAggregate = fs.existsSync(aggPath);
+
+    if (splitTasks) {
+      const cards = appendSplitTasks(sourcePath, splitTasks, text.trim(), !!projectDir);
+      if (mirroredToAggregate) {
+        const columnDir = resolveLaunchCwd(columnName, '');
+        writeFileAtomic(aggPath, syncColumnSection(fs.readFileSync(aggPath, 'utf-8'), columnName, columnDir).md);
+      }
+      return sendJson(res, 200, { cards, split: true, mirroredToAggregate });
     }
 
     const srcMd = fs.readFileSync(sourcePath, 'utf-8');
     const maxNum = findMaxTaskNumber(srcMd);
     // テンプレートの採番ルールは「無ければ1」なので、作ったばかりのプロジェクトは無番号運用とみなさない。
-    const number = maxNum > 0 || createProject ? maxNum + 1 : null;
+    const number = maxNum > 0 || projectDir ? maxNum + 1 : null;
     const taskBody = number != null ? `#${number} ${trimmed}` : trimmed;
     const newSrcLine = `- [ ] ${taskBody}`;
     // テンプレートの backlog.md は末尾が「## 完了」節なので、作ったばかりのプロジェクトではその前に入れる。
-    const doneHeading = createProject ? srcMd.search(/^## 完了/m) : -1;
+    const doneHeading = projectDir ? srcMd.search(/^## 完了/m) : -1;
     const updatedSrc = doneHeading >= 0
       ? `${srcMd.slice(0, doneHeading)}${newSrcLine}\n\n${srcMd.slice(doneHeading)}`
       : (srcMd.endsWith('\n') ? srcMd : `${srcMd}\n`) + `${newSrcLine}\n`;
     writeFileAtomic(sourcePath, updatedSrc);
 
-    let mirroredToAggregate = false;
-    const aggPath = path.join(TODO_DIR, file);
-    if (fs.existsSync(aggPath)) {
+    if (mirroredToAggregate) {
       const aggMd = fs.readFileSync(aggPath, 'utf-8');
-      const newAggLine = `${newSrcLine} → ${sourcePath}`;
-      const updatedAgg = insertStandaloneTaskAfterColumnHeading(aggMd, columnName, newAggLine);
-      writeFileAtomic(aggPath, updatedAgg);
-      mirroredToAggregate = true;
+      writeFileAtomic(aggPath, insertStandaloneTaskAfterColumnHeading(aggMd, columnName, `${newSrcLine} → ${sourcePath}`));
     }
 
-    return sendJson(res, 200, { card: { number, text: trimmed }, mirroredToAggregate });
+    return sendJson(res, 200, { cards: [{ number, text: trimmed }], split: false, mirroredToAggregate });
+};
+
+ROUTES['POST /api/steps'] = async (req, res, url) => {
+    const payload = await readJsonBody(req);
+    const { file, taskId, index, text, done } = payload;
+    if (!isValidTodoFile(file) || typeof taskId !== 'string' || !Number.isInteger(index) ||
+        typeof text !== 'string' || typeof done !== 'boolean') {
+      return sendJson(res, 400, { error: 'invalid payload' });
+    }
+    const filePath = path.join(TODO_DIR, file);
+    if (!fs.existsSync(filePath)) return sendJson(res, 404, { error: 'not found' });
+    const task = parseBoard(fs.readFileSync(filePath, 'utf-8')).columns
+      .flatMap((c) => c.groups).flatMap((g) => g.tasks).find((t) => t.id === taskId);
+    const memoPath = task && findMemoPath(task.text);
+    if (!memoPath) return sendJson(res, 404, { error: 'memo not found' });
+    const md = fs.readFileSync(memoPath, 'utf-8');
+    const step = parseSteps(md)[index];
+    if (!step || step.text !== text) return sendJson(res, 409, { error: 'steps changed' });
+    const lines = md.split('\n');
+    lines[step.line] = `- [${done ? 'x' : ' '}] ${step.text}`;
+    const updated = lines.join('\n');
+    writeFileAtomic(memoPath, updated);
+    return sendJson(res, 200, { steps: parseSteps(updated).map(toPublicStep) });
 };
 
 ROUTES['GET /api/sessions'] = async (req, res, url) => {

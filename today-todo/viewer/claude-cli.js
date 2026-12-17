@@ -104,6 +104,48 @@ function pendingQuestionsOf(jobState) {
   return Array.isArray(questions) && questions.length > 0 ? questions : null;
 }
 
+const SPLIT_TIMEOUT_MS = process.env.VIEWER_SPLIT_TIMEOUT_MS ? Number(process.env.VIEWER_SPLIT_TIMEOUT_MS) : 30000;
+const SPLIT_SYSTEM_PROMPT = `あなたは依頼文をタスクに分けて起票する係です。依頼文の作業は実行せず、分割結果だけを返します。
+- tasks: 別々に完了できる成果物ごとに1件。1つの成果物なら1件だけにする。実装手順を別の task にしない。
+- title: 何をするかを動詞で終わる日本語1文（目安40字以内）。依頼文に無い要件を足さない。
+- steps: その成果物を完了させる手順を実行順に、短い日本語で。1手順で済むなら空配列。`;
+const SPLIT_SCHEMA = {
+  type: 'object',
+  properties: {
+    tasks: {
+      type: 'array',
+      minItems: 1,
+      items: {
+        type: 'object',
+        properties: { title: { type: 'string' }, steps: { type: 'array', items: { type: 'string' } } },
+        required: ['title', 'steps'],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ['tasks'],
+  additionalProperties: false,
+};
+
+// 依頼文に命令が含まれていても分割以外の操作をさせないよう、ツール・MCP・設定（hook）を全て外して呼ぶ。
+async function splitRequest(text) {
+  if (process.env.VIEWER_SPLIT_REQUEST === '0') return null;
+  try {
+    const running = execFileAsync('claude', [
+      '-p', '--model', 'haiku', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence',
+      '--system-prompt', SPLIT_SYSTEM_PROMPT, '--json-schema', JSON.stringify(SPLIT_SCHEMA), '--output-format', 'json', '--', text,
+    ], { cwd: os.tmpdir(), timeout: SPLIT_TIMEOUT_MS });
+    running.child.stdin.end();
+    const { stdout } = await running;
+    const { tasks } = JSON.parse(stdout).structured_output;
+    return tasks;
+  } catch (err) {
+    // 引数に依頼文が入るため、err.message は記録しない。
+    console.error(`[split-request] failed: ${err.killed ? 'timeout' : err.stderr || err.code || err.name}`);
+    return null;
+  }
+}
+
 let detectedVersion = null;
 
 function detectCliVersion() {
@@ -121,6 +163,7 @@ module.exports = {
   markWorkspaceTrusted,
   launchBackground,
   runClaudeQuietly,
+  splitRequest,
   pendingQuestionsOf,
   detectCliVersion,
   cliVersion,

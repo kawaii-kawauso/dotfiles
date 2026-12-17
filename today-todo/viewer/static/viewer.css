@@ -904,6 +904,10 @@
     white-space: nowrap; align-self: flex-start; margin-top: 2px;
   }
   .modal-task .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .task-steps { list-style: none; margin: 0; padding: 0; }
+  .task-steps label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; overflow-wrap: anywhere; }
+  .task-steps input { flex: none; }
+  .task-steps input:checked + span { color: var(--ink-mute); text-decoration: line-through; }
   .task-actions { display: flex; flex-wrap: wrap; gap: 6px; }
   .task-edit { display: flex; gap: 6px; align-items: flex-end; }
   .task-edit textarea { flex: 1; min-width: 0; font: inherit; resize: vertical; }
