@@ -99,7 +99,7 @@ button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visibl
 <button id="copy" type="button" class="sub">文をコピー</button>
 <span id="note" role="status"></span>
 </div>
-<p class="small">送るボタンが出ないときは、下の文をコピーしてチャットに貼る。</p>
+<p class="small">送るボタンが出ないときは、下の文をコピーしてチャットに貼る。<span id="why"></span></p>
 <code id="out"></code>
 </div>
 </div></section>
@@ -166,9 +166,15 @@ document.addEventListener('change',show);$('memo').addEventListener('input',show
 const note=t=>{$('note').textContent=t};
 $('copy').addEventListener('click',()=>{const p=navigator.clipboard?.writeText?.(text());(p||Promise.reject()).then(()=>note('コピーした'),()=>note('コピーできなかった。下の文を選んでコピーしてください'))});
 const OK=['available','available_if_summoned','available_if_opened'];
+const WHY={no_session:'会話の横で開いていない',unsupported:'このブラウザでは送れない',off:'この画面では送れない'};
 let room=null,can='off';
-const check=async()=>{can=room?await room.canSendToClaudeSession().catch(()=>'off'):'off';$('send').hidden=!OK.includes(can)};
-window.claude?.use?.('room').then(r=>{room=r;return check()}).catch(()=>{});
+const check=async()=>{
+can=room?await room.canSendToClaudeSession().catch(()=>'off'):'off';
+const ok=OK.includes(can);
+$('send').hidden=!ok;
+$('why').textContent=ok?'':`（ボタンが出ない理由: ${room?WHY[can]||can:'送る機能（room）が宣言されていない'}）`;
+};
+window.claude?.use?.('room').then(r=>{room=r;return check()}).catch(()=>check());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 $('send').addEventListener('click',()=>{
 if(!room)return;

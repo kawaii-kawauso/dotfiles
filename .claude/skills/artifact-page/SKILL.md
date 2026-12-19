@@ -85,9 +85,20 @@ description: |
 
 - 中身の直し: `read_artifact` → `edit_version`。直すのは問いのJSONか該当する節だけで、CSSとスクリプトには触らない。`claude:search` が嘘になったら最後に直す
 - 送られてきた選択: 決まった問いに `decided` を足して公開し直し、その選択に沿って作業を進める
-- `edit_version` は宣言を引き継ぐので、`declare_capabilities` は初回だけでよい。ファイルから公開し直したときは `read_declaration` で `room` が残っているか確かめ、消えていれば宣言し直す
+- `edit_version` でも `publish_files` での公開し直しでも宣言は引き継がれるので、`declare_capabilities` は初回だけでよい。結果の `capabilities` に `room` が無ければ宣言し直す
 - `edit_version` の後、作業ディレクトリの `index.html` は古い。ファイルから公開し直す前に `read_artifact` で取り直す
 - `<meta name="generator" content="artifact-page">` が無いページは、この型で作っていない。頼まれない限り型へ作り直さない
+
+## 送るボタンが出ないとき
+
+ボタンが出ないとき、ページの「文をコピー」の上の行に理由が出る。理由ごとの意味と直し方:
+
+| 出る理由（`canSendToClaudeSession` の値） | 意味 | 直し方 |
+|---|---|---|
+| 送る機能（room）が宣言されていない | `claude.use("room")` が null | `declare_capabilities` に `{"room":{}}` を渡す |
+| 会話の横で開いていない（`no_session`） | ページを単独で開いている | 会話の横で開き直す。ページの不具合ではない |
+| このブラウザでは送れない（`unsupported`） | クリックを証明できないブラウザ | 「文をコピー」で貼る |
+| この画面では送れない（`off`）、または英字の値 | この表示では送る機能が無いか、型が知らない値 | 値を控えてテンプレートの `OK` と `WHY` を見直す |
 
 ## 不満が出たとき
 

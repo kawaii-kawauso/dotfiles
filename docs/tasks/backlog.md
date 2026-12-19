@@ -51,6 +51,6 @@
 
 ### アーティファクトを毎回同じ型で作る仕組み
 - [x] #26 計画・判断待ちのページを毎回同じテンプレートから作り、不満が出たらテンプレートも直すskillを追加する → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
-- [ ] #27 claude.aiで会話の横に見本ページ「アーティファクトの型の見本」を開き、「この選び方を送る」ボタンが出て選択がチャット欄に入るかを確かめる（会話の横に開いた画面でしか確かめられない。出なければ canSendToClaudeSession の値を調べてテンプレートを直す） → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
+- [ ] #27 【ユーザーが操作】claude.aiで会話の横に見本ページ（https://claude.ai/artifact/J8UGxvpbTqzXNKX62Y6DJ5 、room宣言済み）を開き、「この選び方を送る」でチャット欄に選択文が入るか確かめる。出なければページに出る理由を控え、SKILL.mdの「送るボタンが出ないとき」の表で直す → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
 
 ## 完了（archives/へ移動済み）
