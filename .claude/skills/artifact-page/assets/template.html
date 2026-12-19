@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<meta name="generator" content="artifact-page">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style id="theme">
+:root{
+--strip:#1240e0;--strip-ink:#fff;
+--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#101418,#e8ecf8);--mut:light-dark(#475066,#a7b0c8);
+--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#c5cfec,#2b3456);
+--accent:light-dark(#1240e0,#8aa6ff);--accent-ink:light-dark(#fff,#0a0d18);--warn:light-dark(#b3261e,#ff8a80);
+--font-h:"Space Grotesk","BIZ UDPGothic",system-ui,sans-serif;--font-b:"BIZ UDPGothic",system-ui,sans-serif}
+</style>
+<style>
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-h);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:clamp(22px,3.2vw,28px);margin-bottom:14px}h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 12px;max-width:70ch}a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--strip);color:var(--strip-ink);padding:28px 0 30px}
+header .lead{display:grid;gap:6px;margin-top:14px;font-size:17px}header .lead p{margin:0;max-width:none}
+nav.toc{background:var(--zone);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px}
+nav.toc a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+section{padding:32px 0;border-bottom:1px solid var(--line)}section.zone{background:var(--zone)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;background:var(--bg)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--zone)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.card{background:var(--zone);padding:14px 16px}.card h3{margin-top:0}.card p:last-child{margin-bottom:0}
+.callout{border:2px solid var(--warn);padding:10px 14px;margin:12px 0;max-width:70ch}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0}
+.bar span:nth-child(2){background:var(--zone);height:16px}.bar i{display:block;height:100%;background:var(--accent)}
+ol.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+ol.steps li{flex:1 1 150px;background:var(--zone);padding:10px 12px}ol.steps b{display:block}
+figure{margin:0}figure img{max-width:100%;display:block}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.small{font-size:14px;color:var(--mut)}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}.qh{font-weight:700;font-size:18px;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{position:relative;display:grid;gap:6px;align-content:start;background:var(--bg);border:2px solid var(--line);padding:12px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt img{width:100%;max-height:260px;object-fit:contain;background:var(--zone)}
+.opt .on{font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opt .ol{color:var(--mut);font-size:15px}
+.badge{font-size:13px;font-weight:400;padding:1px 8px;border:1px solid var(--line)}
+.badge.rec{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt .pick{display:block;text-align:center;min-height:44px;line-height:40px;border:2px solid var(--line);font-weight:700}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.opt:has(input:checked) .pick{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt:has(input:checked) .pick::before{content:"✓ "}
+.opt:has(input:focus-visible){outline:3px solid var(--warn);outline-offset:2px}
+.q.done .opt{cursor:default}.q.done .opt:not(:has(input:checked)){display:none}
+.info{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.info img{width:min(100%,280px);align-self:start}
+.info dl{margin:0;flex:1 1 240px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.info dt{font-weight:700}.info dd{margin:0;white-space:pre-line}
+.send{margin-top:20px}
+.memo{display:block;font-weight:700;margin-bottom:6px}
+textarea{display:block;width:100%;min-height:96px;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.sub{background:var(--bg);color:var(--ink);border-color:var(--line)}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+#out{display:block;background:var(--bg);border:1px dashed var(--line);padding:8px 10px;margin-top:8px;font-size:15px;white-space:pre-wrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:minmax(0,1fr) auto}.bar span:nth-child(2){grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>{{TITLE}}</h1>
+<div class="lead">
+{{LEAD}}
+</div>
+</div></header>
+<nav class="toc" aria-label="節の一覧" hidden><div class="wrap scroll" id="toc"></div></nav>
+<main>
+<section id="decide" class="zone" hidden><div class="wrap">
+<h2>決めること</h2>
+<p class="small" id="hint">おすすめを選んだ状態にしてある。変えたい所だけ押して、下で送る。</p>
+<div id="qs"></div>
+<div class="send" id="sendbox">
+<label class="memo" for="memo">ほかに直したいこと（無ければ空のまま）</label>
+<textarea id="memo" maxlength="600"></textarea>
+<div class="row">
+<button id="send" type="button" hidden>この選び方を送る</button>
+<button id="copy" type="button" class="sub">文をコピー</button>
+<span id="note" role="status"></span>
+</div>
+<p class="small">送るボタンが出ないときは、下の文をコピーしてチャットに貼る。<span id="why"></span></p>
+<code id="out"></code>
+</div>
+</div></section>
+
+{{BODY}}
+
+</main>
+<script type="application/json" id="questions">
+{{QUESTIONS}}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const img=(src,alt)=>{const e=document.createElement('img');e.src=src;e.alt=alt||'';e.loading='lazy';return e};
+const title=document.querySelector('h1').textContent.trim();
+let qs=[];
+try{qs=JSON.parse($('questions').textContent)}catch(e){console.error('questions のJSONが読めない',e)}
+const nameOf=(q,i)=>q.id||'q'+(i+1);
+qs.forEach((q,i)=>{
+const name=nameOf(q,i),box=el('div','q'+(q.decided?' done':''));
+box.id=name;
+box.append(el('div','qh',`${i+1}. ${q.title}`));
+const opts=el('div','opts');
+for(const o of q.options||[]){
+const lab=el('label','opt'),inp=document.createElement('input');
+inp.type='radio';inp.name=name;inp.value=o.value;inp.id=`${name}-${o.value}`;
+inp.checked=inp.defaultChecked=q.decided?q.decided===o.value:!!o.rec;
+inp.disabled=!!q.decided;
+lab.append(inp);
+if(o.img)lab.append(img(o.img,o.alt));
+const on=el('span','on',o.label);
+if(q.decided===o.value)on.append(el('span','badge rec','決定'));
+else if(o.rec&&!q.decided)on.append(el('span','badge rec','おすすめ'));
+lab.append(on);
+if(o.desc)lab.append(el('span','ol',o.desc));
+if(!q.decided)lab.append(el('span','pick','これにする'));
+opts.append(lab);
+}
+box.append(opts);
+if(q.img||q.info?.length){
+const info=el('div','info');
+if(q.img)info.append(img(q.img,q.imgAlt));
+if(q.info?.length){const dl=document.createElement('dl');for(const [k,v] of q.info)dl.append(el('dt',null,k),el('dd',null,v));info.append(dl)}
+box.append(info);
+}
+if(q.more){
+const d=document.createElement('details');
+d.append(el('summary',null,q.more.summary||'詳しく'));
+if(q.more.text)d.append(el('p','small',q.more.text));
+if(q.more.figs?.length){const g=el('div','opts');for(const f of q.more.figs){const fg=document.createElement('figure');fg.append(img(f.img,f.cap));if(f.cap)fg.append(el('figcaption',null,f.cap));g.append(fg)}d.append(g)}
+box.append(d);
+}
+$('qs').append(box);
+});
+const open=qs.map((q,i)=>[q,i]).filter(([q])=>!q.decided);
+$('decide').hidden=!qs.length;
+if(qs.length&&!open.length){$('sendbox').hidden=true;$('hint').textContent='ここの問いはすべて決定済み。'}
+const clean=s=>s.replace(/[\u0000-\u0008\u000B-\u001F\u007F]|\p{Cf}/gu,'').trim();
+const picks=()=>open.map(([q,i])=>{const c=document.querySelector(`input[name="${nameOf(q,i)}"]:checked`),o=c&&q.options.find(o=>o.value===c.value);return `${i+1}=${o?o.label:'未選択'}`});
+const text=()=>{const m=clean($('memo').value);return `${title} の選択: ${picks().join(' / ')}`+(m?`\nほかに: ${m}`:'')};
+const show=()=>{$('out').textContent=text()};
+document.addEventListener('change',show);$('memo').addEventListener('input',show);show();
+const note=t=>{$('note').textContent=t};
+$('copy').addEventListener('click',()=>{const p=navigator.clipboard?.writeText?.(text());(p||Promise.reject()).then(()=>note('コピーした'),()=>note('コピーできなかった。下の文を選んでコピーしてください'))});
+const OK=['available','available_if_summoned','available_if_opened'];
+const WHY={no_session:'会話の横で開いていない',unsupported:'このブラウザでは送れない',off:'この画面では送れない'};
+let room=null,can='off';
+const check=async()=>{
+can=room?await room.canSendToClaudeSession().catch(()=>'off'):'off';
+const ok=OK.includes(can);
+$('send').hidden=!ok;
+$('why').textContent=ok?'':`（ボタンが出ない理由: ${room?WHY[can]||can:'送る機能（room）が宣言されていない'}）`;
+};
+window.claude?.use?.('room').then(r=>{room=r;return check()}).catch(()=>check());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+$('send').addEventListener('click',()=>{
+if(!room)return;
+const data={label:`${title} の選択`,page:title,picks:picks(),memo:clean($('memo').value).slice(0,600)};
+note('');
+room.sendToClaudeSession(data,{deliver:can==='available_if_summoned'?'send':'stage',attachPresence:false})
+.then(r=>note(r?.to==='pane'?'チャット欄に入れた。一言足して送ってください':'Claudeに渡した。会話を確認してください'))
+.catch(()=>{note('送れなかった。「文をコピー」でチャットに貼ってください');check()});
+});
+const secs=[...document.querySelectorAll('main > section')].filter(s=>!s.hidden&&s.querySelector('h2'));
+if(secs.length>=4){secs.forEach((s,i)=>{if(!s.id)s.id='s'+(i+1);const a=el('a',null,s.querySelector('h2').textContent);a.href='#'+s.id;$('toc').append(a)});document.querySelector('nav.toc').hidden=false}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
