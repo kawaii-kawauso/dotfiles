@@ -49,4 +49,8 @@
 - [x] #24 .envの読み込みとsudoをdenyルールで止め、業務語チェックをpre-commitフックにしてCLAUDE.mdから手順を消す → [scripts/merge_claude_settings.py](../../scripts/merge_claude_settings.py)
 - [x] #25 業務語一覧の正規表現が壊れているとき、pre-commitフックが素通りせず止まるようにする → [.githooks/pre-commit](../../.githooks/pre-commit)
 
+### アーティファクトを毎回同じ型で作る仕組み
+- [x] #26 計画・判断待ちのページを毎回同じテンプレートから作り、不満が出たらテンプレートも直すskillを追加する → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
+- [ ] #27 claude.aiで会話の横に見本ページ「アーティファクトの型の見本」を開き、「この選び方を送る」ボタンが出て選択がチャット欄に入るかを確かめる（会話の横に開いた画面でしか確かめられない。出なければ canSendToClaudeSession の値を調べてテンプレートを直す） → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
+
 ## 完了（archives/へ移動済み）
