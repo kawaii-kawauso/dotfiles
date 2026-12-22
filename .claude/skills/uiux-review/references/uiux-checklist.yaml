@@ -8,7 +8,7 @@ meta:
   companion: uiux-heuristics.md
   id_convention: |
     <PREFIX>-<NN> を原則とする。A11Y-* のみ POUR の4区分を挟んで <PREFIX>-<P|O|U|R>-<NN>。
-    LAW-* / STATE-* は既存の名前ベースidを維持（改番しない）。新規追加は連番。
+    LAW-* / STATE-* は名前ベースid（改番しない。追加も名前ベース）。それ以外の新規追加は連番。
     narrative項目（idを持たない観点）は出力時に `[narrative: 原則名]` と書き、idと区別する。
   wcag_level: |
     ref の末尾の (A)/(AA)/(AAA) はWCAG適合レベル。
@@ -636,6 +636,48 @@ items:
     severity: high
     note: デフォルトONは DARK-01 と重複する。片方のみ出す
 
+  - id: FLOW-01
+    category: flow
+    check: ゴールに要らないステップ・入力欄・クリックが無い
+    rule: >-
+      各ステップ・各入力欄について「これが無いと完了できないか」を問う。後で聞ける項目、
+      システムが分かる値（住所の郵便番号引き、ログイン済みの氏名）、同じ内容の確認画面の重ねを数える
+    requires: [flow, screenshot, code]
+    auto: false
+    severity: medium
+    note: 同じ情報の再入力は A11Y-U-05、到達までのタップ数は IA-01 に寄せて片方のみ出す
+
+  - id: FLOW-02
+    category: flow
+    check: 次の行き先が無い画面（行き止まり）が無い
+    rule: 完了・エラー・空・検索0件・権限なし・期限切れのどの画面にも、次の行動（戻る・再試行・別の経路）が1つ以上ある
+    requires: [flow, screenshot, code]
+    auto: false
+    severity: medium
+    note: 404・権限エラーは IA-04、空状態は STATE-EMPTY、無効ボタンは NORM-03 に寄せて片方のみ出す
+
+  - id: FLOW-03
+    category: flow
+    check: 問題が起きない流れ（ハッピーパス）以外も設計されている
+    rule: >-
+      件数が0・1・大量のとき、値が極端に長い・短いとき、途中で離れて戻ったとき、戻る・再読込・二重操作をしたとき、
+      期限切れ・権限なしのときに何が出るかが決まっている
+    requires: [flow, code, runtime]
+    auto: false
+    severity: medium
+    note: 個別の項目（STATE-* / FORM-08〜10 / I18N-01 / IA-06）で言える事象はそちらのidで出す
+
+  - id: FLOW-04
+    category: flow
+    check: 取り消せる操作を確認ダイアログで止めていない
+    rule: >-
+      取り消せる操作（アーカイブ、一覧からの除外、既読）は即実行して「元に戻す」を出す。
+      確認を挟むのは取り返しのつかない操作（完全削除・送金・送信）だけにする
+    requires: [flow, code, runtime]
+    auto: false
+    severity: low
+    note: 取り消す手段そのものが無い場合は NN-03、確認文の中身は COPY-08 の担当
+
   # === ゲシュタルト / レイアウト（GST-05 のみノーマンのシグニファイア）=========
   - id: GST-01
     category: layout
@@ -834,6 +876,50 @@ items:
     severity: low
     note: 単独では指摘として出さない。他の項目の見落とし防止に使う
 
+  - id: LAW-RESTORFF
+    category: cognition
+    ref: フォン・レストルフ効果
+    check: 目立たせる要素が1画面で絞られている
+    rule: >-
+      色・大きさ・動きで周りと変えるのは、主要CTAや重要な警告など覚えてほしい1〜2点だけにする。
+      バッジ・強調色・太字があちこちにあると、どれも目立たなくなる
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+    note: プライマリボタンの競合は NN-08、最初に目が行く先は GST-10 に寄せて片方のみ出す。色だけの区別は A11Y-P-04
+
+  - id: LAW-GOAL
+    category: flow
+    ref: ゴール勾配効果
+    check: ゴールまでの残りが見える
+    rule: 複数ステップの手続きで、全体の数と今の位置（2/4、残り1項目）が見える。終わりの見えない連続画面にしない
+    requires: [flow, screenshot]
+    auto: false
+    severity: low
+    note: ステップ表示と完了画面の有無は SH-04 と重複するので片方のみ出す。進捗で急かす・責める表現は ONB-06
+
+  - id: COG-01
+    category: cognition
+    ref: プログレッシブ・ディスクロージャー
+    check: 基本だけを先に見せ、残りは必要なときに開ける
+    rule: >-
+      大半の人が使う項目を初期表示にし、高度な設定・補足は「詳細」や次の段へ送る。
+      逆に、シナリオの主要操作を折りたたみの中に入れない
+    requires: [screenshot, code]
+    auto: false
+    severity: medium
+    note: 主要操作が隠れている場合は WALK-02 に寄せて片方のみ出す
+
+  - id: COG-02
+    category: cognition
+    check: 多くの人が選ぶ値が初期値になっている
+    rule: >-
+      国・通貨・数量1・今日の日付・前回の選択など、大半が選ぶ値を先に入れておく。
+      初期値が事業者側に有利な選択（同意・有料オプション）なら DARK-01 の担当
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+
   # === UIの状態設計 ============================================
   - id: STATE-EMPTY
     category: ui_state
@@ -870,9 +956,19 @@ items:
   - id: STATE-OFFLINE
     category: ui_state
     check: 通信断・権限なしの状態で入力内容を失わない
+    rule: 接続が無いと分かる表示があり、その間も使える機能（閲覧・下書き）と使えない機能が区別できる
     requires: [code, runtime]
     auto: false
     severity: high
+
+  - id: STATE-SUCCESS
+    category: ui_state
+    check: 成功したことが分かる
+    rule: 保存・送信・決済の後に、何が完了したかと次にできること（内容の確認・続きの操作）が出る。画面が変わらないまま終わらせない
+    requires: [flow, code, runtime]
+    auto: false
+    severity: medium
+    note: ウォークスルー中に見つけたら WALK-04、完了画面の有無は SH-04 に寄せて片方のみ出す。文言の語調は COPY-10
 
   # === フォーム ================================================
   - id: FORM-01
@@ -1128,6 +1224,26 @@ items:
     auto: false
     severity: medium
 
+  - id: DARK-09
+    category: ethics
+    check: 社会的証明（導入ロゴ・レビュー・利用者数）に出どころがある
+    rule: >-
+      数字には時点と数え方、レビューには投稿者と収集方法、ロゴには掲載の許諾がある。
+      出どころが入力から分からなければ断定せず要確認に出す。表示と実態が違えば景表法（優良誤認）の対象になりうる
+    requires: [screenshot, code]
+    auto: false
+    severity: high
+
+  - id: DARK-10
+    category: ethics
+    check: 比較の基準にする価格（元値・上位プラン）が実態のあるものになっている
+    rule: >-
+      取り消し線の元値は実際にその価格で売っていた実績があり、最初に見せる高額プランは選ばせるための飾りでない。
+      販売実績が入力から分からなければ要確認に出す。実績の無い元値は景表法（有利誤認）の対象になりうる
+    requires: [screenshot, code]
+    auto: false
+    severity: high
+
   # === モバイル固有 ============================================
   - id: MOB-01
     category: mobile
@@ -1341,6 +1457,17 @@ items:
     requires: [screenshot, flow]
     auto: false
     severity: low
+
+  - id: ONB-07
+    category: onboarding
+    check: 最初の成功体験まで短い
+    rule: >-
+      初回に価値を1つ得る（1件作る・1つ結果を見る）までに挟まる登録・設定・説明の画面数を数える。
+      見本データやテンプレートで、空の状態から始めさせない
+    requires: [flow, runtime]
+    auto: false
+    severity: medium
+    note: 登録の前倒しだけが原因なら ONB-04 に寄せて片方のみ出す
 
   # === 多言語 / 可変長 =========================================
   - id: I18N-01
