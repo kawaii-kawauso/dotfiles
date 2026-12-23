@@ -58,7 +58,12 @@ if (!pw) {
   process.exit(problems.length ? 1 : 2);
 }
 
-const browser = await pw.chromium.launch();
+// playwright は入っていてもブラウザ本体が無い環境がある。例外で落とすと終了コード2にならず、問題の一覧も出ない
+const browser = await pw.chromium.launch().catch(e => {
+  problems.forEach(p => console.log(`NG ${p}`));
+  console.log(`ブラウザを起動できないので描画は確かめていない（${e.message.split('\n')[0]}）`);
+  process.exit(problems.length ? 1 : 2);
+});
 const shots = [];
 for (const [w, h] of [[390, 844], [1280, 900]]) {
   for (const theme of ['light', 'dark']) {
@@ -98,6 +103,6 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
 await browser.close();
 
 problems.forEach(p => console.log(`NG ${p}`));
-console.log(problems.length ? `問題 ${problems.length}件` : 'OK 問題なし');
+console.log(problems.length ? `問題 ${problems.length}件` : 'OK 型は問題なし。中身の確かめと uiux-review（SKILL.md「新しく作る」の5と6）は別に行う');
 console.log(`スクリーンショット: ${shots.join(' ')}`);
 process.exit(problems.length ? 1 : 0);
