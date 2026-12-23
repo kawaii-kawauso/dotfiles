@@ -27,7 +27,7 @@ h1{font-size:clamp(28px,5vw,44px)}h2{font-size:clamp(22px,3.2vw,28px);margin-bot
 p{margin:0 0 12px;max-width:70ch}a{color:var(--accent)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 header{background:var(--strip);color:var(--strip-ink);padding:28px 0 30px}
-header .lead{display:grid;gap:6px;margin-top:14px;font-size:17px}header .lead p{margin:0;max-width:none}
+header .lead{display:grid;gap:6px;margin-top:14px;font-size:17px}header .lead p{margin:0;max-width:none}header a{color:inherit}header a:focus-visible{outline-color:currentColor}
 nav.toc{background:var(--zone);border-bottom:1px solid var(--line)}
 nav.toc .scroll{display:flex;gap:4px}
 nav.toc a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px}
@@ -44,7 +44,7 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 ol.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
 ol.steps li{flex:1 1 150px;background:var(--zone);border:1px solid var(--line);padding:10px 12px}ol.steps b{display:block}
 figure{margin:0}figure img,figure svg{max-width:100%;height:auto;display:block}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
-details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::before{content:"▸";margin-inline-end:6px}details[open]>summary::before{content:"▾"}
 .small{font-size:14px;color:var(--mut)}
 .q{padding:18px 0;border-bottom:1px solid var(--line)}.qh{font-weight:700;font-size:18px;margin-bottom:10px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
