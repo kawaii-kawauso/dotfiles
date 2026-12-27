@@ -3,8 +3,8 @@
 # このファイルは「何を見るか」の実行側。
 
 meta:
-  version: "2.3"
-  updated: "2026-10-20"
+  version: "2.4"
+  updated: "2026-12-28"
   companion: uiux-heuristics.md
   id_convention: |
     <PREFIX>-<NN> を原則とする。A11Y-* のみ POUR の4区分を挟んで <PREFIX>-<P|O|U|R>-<NN>。
@@ -678,6 +678,14 @@ items:
     severity: low
     note: 取り消す手段そのものが無い場合は NN-03、確認文の中身は COPY-08 の担当
 
+  - id: FLOW-05
+    category: flow
+    check: モーダルの上に、さらにモーダルを開いていない
+    rule: 1つのモーダルの中で入力を済ませるか、2つ目の内容が大きければ画面を分ける。破棄・削除の短い確認を重ねるのは対象外
+    requires: [flow, code, runtime]
+    auto: false
+    severity: medium
+
   # === ゲシュタルト / レイアウト（GST-05 のみノーマンのシグニファイア）=========
   - id: GST-01
     category: layout
@@ -700,7 +708,7 @@ items:
     category: layout
     ref: 連続
     check: 揃えるべき要素が揃っている
-    rule: 左端・ベースラインのズレが無い
+    rule: 左右の端・ベースラインのズレが無い。入力欄とボタン、区切り線と本文の幅がそろっている
     requires: [screenshot]
     auto: false
     severity: low
@@ -725,7 +733,7 @@ items:
     category: layout
     ref: 閉合
     check: 罫線・囲みが過剰でない
-    rule: 余白と整列で表や区画が読めるなら罫線を減らす。逆に、罫線を除いたせいで行の対応が追えないなら戻す
+    rule: 余白と整列で表や区画が読めるなら罫線を減らす。逆に、罫線を除いたせいで行の対応が追えないなら戻す。枠の中に枠を重ねず、内側は余白と見出しで分ける
     requires: [screenshot]
     auto: false
     severity: low
@@ -773,6 +781,15 @@ items:
       実際の見え方に依存するのでコードだけでは判定しない（確信度は「推定」以下）。
       主要CTAが見つからない事象は WALK-02、主要ボタン同士の競合は NN-08 に寄せて片方のみ出す
 
+  - id: GST-11
+    category: layout
+    ref: 連続
+    check: タブやページを切り替えても、本文の幅と左端の位置が変わらない
+    rule: 同じ階層の画面で、外枠の最大幅と左端がそろっている。読み物のページだけ行を短くするなど、理由のある幅の違いは対象外
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+
   - id: NORM-01
     category: layout
     ref: Norman/マッピング
@@ -800,6 +817,20 @@ items:
     requires: [screenshot, code]
     auto: false
     severity: medium
+
+  - id: NORM-04
+    category: layout
+    ref: Norman/シグニファイア
+    check: ひとかたまりに見える行・カードは、全体が押せる
+    rule: >-
+      1つの行き先を持つ行・カードで、題名や右端の「表示」だけでなく、かたまり全体が押せる。
+      行の中に別の操作（削除・チェック欄）があるときは、その操作を除いた範囲でよい
+    requires: [code, runtime]
+    auto: false
+    severity: medium
+    note: >-
+      カーソルを乗せたときの見た目の変化が無い事象は TOKEN-08、寸法の最小値は A11Y-O-06 に寄せて片方のみ出す。
+      リンクを広げるときも、リンクの中にボタンを入れ子にしない（A11Y-R-04）
 
   # === Laws of UX ==============================================
   - id: LAW-HICK
@@ -932,7 +963,9 @@ items:
   - id: STATE-LOADING
     category: ui_state
     check: 読込中の表示がある
-    rule: スケルトン推奨。1秒未満の処理では逆に出さない
+    rule: >-
+      スケルトン推奨。1秒未満の処理では逆に出さない。
+      取得が終わる前に「まだありません」などの空状態を出さない（出してから中身に入れ替わると、無いと誤解させる）
     requires: [code, runtime]
     auto: false
     severity: high
@@ -1142,7 +1175,9 @@ items:
   - id: COPY-09
     category: copy
     check: ツールチップ・補足文が、ラベルの言い換えでなく新しい情報だけを短く書いている
-    rule: 「保存」ボタンに「保存します」のツールチップを付けない。補足は1文で、そこでしか分からない条件・単位・例を書く
+    rule: >-
+      「保存」ボタンに「保存します」のツールチップを付けない。補足は1文で、そこでしか分からない条件・単位・例を書く。
+      入力欄ごとの説明文は、無くても操作できるなら消す
     requires: [screenshot, code]
     auto: false
     severity: low
@@ -1156,6 +1191,98 @@ items:
     requires: [screenshot, code]
     auto: false
     severity: low
+
+  - id: COPY-11
+    category: copy
+    check: 見出し・説明が、何ができるかを普通の言葉で書いている
+    rule: >-
+      「ファイルに、自由を」のような広告風の見出しや、「シームレス」「革新的」「次のレベルへ」のような
+      消しても意味の変わらない語を使わない。その語を消して読み、意味が変わらなければ消す
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+    note: 何の画面か分からず先へ進めない場合は WALK-01 に寄せて片方のみ出す。ブランドの標語として決めた文は対象外
+
+  - id: COPY-12
+    category: copy
+    check: 画面の文言に、読み方の分からない記号を使っていない
+    rule: 「¶」「§」や多用した長いダッシュ（—）を、普通の文・句読点・括弧に直す。法令名など、その記号が正式な表記の場合は対象外
+    requires: [screenshot, code]
+    auto: true
+    severity: low
+
+  # === 量産された飾り（AIが作るUIに多い定型）====================
+  # 出典は1人のデザイナーの経験則（heuristics 26章）。飾りそのものは違反ではない。
+  # 「この飾りは何を伝えているか」を1文で言えるなら指摘しない。
+  - id: DECO-01
+    category: decoration
+    ref: 経験則
+    check: 見出しの上に、内容の重なる小さなラベル（eyebrow）を置いていない
+    rule: >-
+      「01 STRENGTHS」のすぐ下に「強み」のような、見出しの言い換え・英訳・連番だけのラベルが無い。
+      カテゴリ・日付・手順の番号など、見出しに無い情報を持つラベルは対象外
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+
+  - id: DECO-02
+    category: decoration
+    ref: 経験則
+    check: 状態を示す点（緑の丸・点滅・Live表示）が、実際の状態と対応している
+    rule: >-
+      稼働中・接続中・配信中に見える点は、その状態のときだけ出る。ロゴ・ラベル・バッジに飾りで付けない。
+      コードでは、点の表示が状態の値で切り替わるか、固定で書かれているかを見る。
+      `::before` / `::after` で描いた点も含めて全部数え、1件の指摘に全部の場所を書く
+    requires: [code, screenshot]
+    auto: false
+    severity: medium
+    note: 動いていない機能を動作中と思わせる点は medium。状態と読み違えようのない飾りの点は low に落とす
+
+  - id: DECO-03
+    category: decoration
+    ref: 経験則
+    check: 絵文字をUIのアイコン代わりに使っていない
+    rule: >-
+      ボタン・ナビ・カードの見出しのアイコンは、線の太さと大きさのそろったアイコン一式から取るか、文字だけにする。
+      絵文字はOSごとに絵が変わり、色も指定できない。利用者の投稿や本文中の絵文字は対象外
+    requires: [code, screenshot]
+    auto: true
+    severity: low
+
+  - id: DECO-04
+    category: decoration
+    ref: 経験則
+    check: 写真が要る場所を、描いた風景や抽象図形で埋めていない
+    rule: 商品・場所・人・画面を見せる枠に、SVGやCSSで描いた山・夕日・グラデーションを置かない。本物が無いなら枠ごと外す
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+    note: 顔の無い人物イラストは design-antipatterns の AP-07 に寄せて片方のみ出す
+
+  - id: DECO-05
+    category: decoration
+    ref: 経験則
+    check: 並んだ項目の色分けに意味がある
+    rule: >-
+      カード・アイコン・タグの色が項目ごとに違うなら、色が種類や状態に対応している。
+      対応が無ければ1色にし、期限切れ・エラーなど意味のある所だけに色を残す
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+    note: 同じ色を別の意味に使う事象は TOKEN-05、色だけで区別する事象は A11Y-P-04 の担当
+
+  - id: DECO-06
+    category: decoration
+    ref: 経験則
+    check: バッジ・札が例外だけに付いている
+    rule: >-
+      一覧のほぼ全行に同じ札が付いていると見分けに使えない。「遅延」「未払い」のような、ほかと違う行だけに付ける。
+      件数を数えて根拠にする（例: 20行中17行に「更新」）。
+      全行に「AかBか」の2種類の札が付く一覧も対象。片方だけに付けるか、ただの文字にする
+    requires: [screenshot, code]
+    auto: false
+    severity: low
+    note: 状態ごとに次の操作が変わる一覧（公開／下書き／予約 など）は対象外。強調全般の多さは LAW-RESTORFF に寄せて片方のみ出す
 
   # === ダークパターン ==========================================
   - id: DARK-01
@@ -1619,6 +1746,15 @@ items:
     severity: medium
     note: NN-04 の用語部分と重複する。用語のみなら TERM-01 に寄せて片方のみ出す
 
+  - id: TERM-02
+    category: consistency
+    check: 日付・金額・数の書き方が1つにそろっている
+    rule: 「2027/03/06(土)」と「2027/3/6（土）」、「1,200円」と「¥1200」を混ぜない。表と本文など、場所で書き分ける決まりがあるなら対象外
+    requires: [code, screenshot]
+    auto: true
+    severity: low
+    note: 言語・地域ごとの形式は I18N-02 / I18N-05 の担当
+
   # === プラットフォームガイドライン ============================
   - id: PLAT-01
     category: platform
@@ -1871,6 +2007,16 @@ items:
     auto: false
     severity: medium
 
+  - id: AI-07
+    category: ai
+    ref: NN/g 2024
+    check: AI機能の入口が、キラキラのアイコンだけでなく動作の名前で分かる
+    rule: 「要約」「短くする」のように、何が起きるかを文字で書く。アイコンを添えるのはよいが、アイコンだけにしない
+    requires: [screenshot, code]
+    auto: false
+    severity: medium
+    note: 文字が添えてあり飾りが余分なだけなら low に落とす。読み上げ名の欠落は A11Y-R-04 の担当
+
 
 # ---------------------------------------------------------------
 # レビュー運用のルール
@@ -1881,6 +2027,7 @@ review_rules:
   - requires を一部しか満たさない項目は判定を試み、確信度を inferred 以下に落とす
   - 出力前に全指摘を入力へ再照合する。根拠位置を示せない指摘と、静止画・コードから観察できない挙動の推測は needs_check へ移す。high は削除せず needs_check の先頭に深刻度を付けて残す
   - 同一原因の指摘は1件にまとめる。見た目だけの指摘は low を上限にする
+  - DECO-* は経験則なので「違反」と書かない。飾りが何を伝えているかを1文で言えるなら指摘しない
   - 低の指摘を大量に出すより、高を数件に絞る（目安: 高3件・低は20件も出さない）
   - note に「片方のみ出す」とある重複ペアは、同じ事象から2件出さない
   - 良い点は指摘が3件以上あるときのみ1-2件挙げる。無ければ省略してよく、無理に捻り出さない
