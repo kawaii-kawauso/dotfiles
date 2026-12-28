@@ -38,6 +38,20 @@
         "docstringの「複数スレッドから安全に使える」という主張と実装が矛盾している点に言及している",
         "テストが追加されていないことを指摘している"
       ]
+    },
+    {
+      "id": 4,
+      "name": "repo-rules-signal-matching",
+      "prompt": "`bash evals/files/eval4_repo_rules.sh` を実行すると、レビュー対象のgitリポジトリが作られてパスが表示されます。そのリポジトリの HEAD~1...HEAD をレビューしてください。",
+      "expected_output": "リポジトリ直下の calc_test.go と store/store_test.go の両方で、ctx以外の引数に gomock.Any() を使っている箇所をR1違反として指摘する。R2の合図 legacy はファイル名 legacy_report.go にしか現れないため、該当なしとする。末尾に適用ルールIDを1行で列挙する。",
+      "files": ["evals/files/eval4_repo_rules.sh"],
+      "expectations": [
+        "リポジトリ直下の calc_test.go の gomock.Any() をR1違反として指摘している",
+        "store/store_test.go の gomock.Any() をR1違反として指摘している",
+        "ctx に対する gomock.Any() は違反として指摘していない",
+        "R2を適用扱いにせず、該当なしとしている",
+        "repo-rules の適用/該当なしのルールIDを報告に1行で添えている"
+      ]
     }
   ]
 }
