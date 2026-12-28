@@ -55,4 +55,7 @@
 - [x] #29 artifact-pageで、載せる物と問いをテンプレートを埋める前に決め、公開前に中身とuiux-reviewを確かめる手順に直す → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
 - [ ] #27 【ユーザーが操作】claude.aiで会話の横に見本ページ（https://claude.ai/artifact/J8UGxvpbTqzXNKX62Y6DJ5 、room宣言済み）を開き、「この選び方を送る」を押して、選択文がチャット欄に入るか「Claudeに渡した」と出れば完了。ボタンが出ない・送れないときは、ページに出た理由の文をチャットでClaudeに伝える（直し方はSKILL.mdの「送るボタンが出ないとき」） → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
 
+### コードレビューのリポジトリ固有ルール照合
+- [x] #31 合図の照合コマンドの見逃しと誤ヒットを直し、評価ケースを1件追加する → [.claude/skills/code-review-checklist/references/repo-rules.md](../../.claude/skills/code-review-checklist/references/repo-rules.md)
+
 ## 完了（archives/へ移動済み）
