@@ -192,6 +192,8 @@ Windows の場合も同様に、対象を削除してから `.bak.<実行時刻>
 | webapp-testing | anthropics/skills | Apache License 2.0（同上） |
 | doc-coauthoring | anthropics/skills | 未確認（LICENSE.txt 未同梱。frontmatter に `model: opus` を追記している） |
 | landing-page-design | elayadesign/ai-design-skills | MIT License（同ディレクトリの LICENSE.txt） |
+| correct | cursor/plugins（pstack） | MIT License（同ディレクトリの LICENSE.txt。日本語に直して調整） |
+| blast-radius | cursor/plugins（pstack） | MIT License（同ディレクトリの LICENSE.txt。日本語に直して調整） |
 
 ## 利用可能な skill / command 一覧
 
@@ -200,6 +202,7 @@ Windows の場合も同様に、対象を削除してから `.bak.<実行時刻>
 | 名前 | 種別 | 起動方法 | 説明 |
 | --- | --- | --- | --- |
 | artifact-page | skill | 自動（descriptionに合致する文脈で発火） | claude.ai のアーティファクト（公開するHTMLページ）を新しく作る・中身を直すときに、毎回 assets/template.html から組む。 計画・仕様まとめ・一覧・判断待ちの資料のように、ユーザーが読んで判断するページが対象。選ぶ欄は、ユーザーの判断で作る物が変わるときだけ置く。 ページの中身・見た目・操作・送り方に不満が出たら、そのページだけでなくこのskillとテンプレートも直す。 |
+| blast-radius | skill | 自動（descriptionに合致する文脈で発火） | 変更が差分の外で何を壊し得るかを出荷前に調べ、「安全だと言える根拠の事実」を実際のコードを動かして確かめる。「この変更の影響範囲は」「何か壊れない？」「小さい差分だけど不安」「/blast-radius」と言われたときに使う。 |
 | blog-article | skill | 自動（descriptionに合致する文脈で発火） | tech-blog-lib/neta/ に溜まったネタから1件（または関連する複数件）を選び、Zenn向け記事として tech-blog-lib/article/ に下書きする。「記事化して」「ブログ記事にして」「ネタを記事にまとめて」 と言われたときに使う。ネタの一次記録自体は別スキル（blog-neta）が担当し、本スキルは ネタを読者向けの記事構成に組み替え、社外に出せない固有名詞を一般化するところまでを担う。 |
 | blog-claude-code-updates | skill | 自動（descriptionに合致する文脈で発火） | Claude Code 公式 CHANGELOG.md を取得し、手元の和訳ファイル（CHANGELOG.ja.md）にまだ無い 新しいバージョンだけを日本語訳して先頭に追記したうえで、ブログネタになりそうな項目を提示する。 「Claude Code のアップデート取って」「新しいリリースノートを訳して」「アップデート内容を取り込んで」 と言われたときに使う。ネタファイルの作成自体は blog-neta、記事化は blog-article が担当する。 |
 | blog-neta | skill | 自動（descriptionに合致する文脈で発火） | 作業中に生まれた技術的な気づきを、tech-blog-lib/neta/ にブログのネタとして記録する。対象は2種類。 (1) AI訂正型: 「思い込みを指摘されて訂正した」「多義語やレイヤーの取り違えで行き違った」 「仕様の前提を勘違いしていた」といった、AIの誤りがユーザーの指摘で覆った出来事。 (2) ユーザー学び型: AIの誤りが起点でなくても、調査・説明を通じてユーザー自身の技術的な 原理・トレードオフ・仕組みの理解が深まった出来事。 自動発動条件: 上記いずれかに該当する出来事が起きたとき（ユーザーの指摘で自分の理解・報告が 覆った、用語やレイヤーの解釈が途中でズレていたと判明した、または技術的な原理・トレードオフの 理解が調査を通じて深まった、など）。 明示発動条件: 「これネタになりそう」「ネタ化して」「今日の作業でネタになりそうな話ある？」 「セッション振り返ってネタ拾って」と言われたとき。 記事に仕上げる作業は別スキル（blog-article）が担当し、本スキルはネタの一次記録のみ行う。 |
@@ -207,6 +210,7 @@ Windows の場合も同様に、対象を削除してから `.bak.<実行時刻>
 | code-comments | skill | 自動（descriptionに合致する文脈で発火） | コード・テストコード・コミットログ・コードコメントのどこに何を書くかを決めるときに使う。コードには How、テストコードには What、コミットログには Why、コードコメントには Why not を書き分ける。実装時とコミット・PR 作成時に使う。 |
 | code-naming | skill | 自動（descriptionに合致する文脈で発火） | コードの識別子（変数・関数・メソッド・クラス・型・ファイル）に名前を付けるときに使う。get の濫用をやめ、何をして値を得るのかが名前から読み取れる状態にする。実装時と、実装計画でメソッド名・クラス名を決めるときの両方で使う。 |
 | code-review-checklist | skill | 自動（descriptionに合致する文脈で発火） | Googleエンジニアリング・プラクティス（"What to look for in a code review"）に基づく、 観点網羅型のコードレビューを行う。設計・機能性・複雑性（オーバーエンジニアリング）・ テスト・命名・コメント（WHY vs WHAT）・スタイル・ドキュメンテーション・コンテキスト整合性の 各観点を一行ずつ確認し、「システムのコードの健康状態を改善するか」を最上位基準に判定する。 差分/PR/ブランチ/パスに対して「コードレビューして」「レビュー観点でチェックして」 「Googleの基準でレビューして」と言われたとき、あるいはコードレビューの相談を受けたときに使う。 ツール自体でPRコメント投稿は行わないコードレビュー専用skill（marketplace公式pluginの `code-review`とは別物）。指摘はReportFindingsで報告する。 |
+| correct | skill | 自動（descriptionに合致する文脈で発火） | リポジトリでエージェントが繰り返している間違いを過去の履歴から探し、設計・型・lint・テストの順に、できるだけ機械的な方法で起こせなくする。「同じ間違いを何度も直している」「再発しないようにして」「/correct」と言われたときに使う。 |
 | design-antipatterns | skill | 自動（descriptionに合致する文脈で発火） | 流行が去ると「手抜き」「押し付け」と嫌われるデザイン定型（自動カルーセル、同意ダイアログの誘導、ニューモーフィズム、半透明UIの可読性低下、Corporate Memphis、量産型LP構成、AI生成UIの定型など）を、UIを作る前の回避チェックとレビュー時の検出の両方に使う。UIやLPを新規生成・改修するとき、「AIっぽい見た目を避けたい」「ありがちなデザインになっていないか見て」「デザインのアンチパターンをチェックして」と言われたときに使う。 |
 | diagram | skill | 自動（descriptionに合致する文脈で発火） | 図を描くとき（「図にして」「図で説明して」「シーケンス図/クラス図/状態遷移図を書いて」「構成図・フロー図がほしい」）に、伝えたい内容と読み手から適切な図種（UML等）を選び、Mermaid（既定）・PlantUML・draw.io（.drawio）で描く。draw.io は、依頼者が draw.io / .drawio を指定したとき、または既存の .drawio を直すときに使う。アーキテクチャ・データモデル・処理フロー・状態遷移・分岐ロジックを説明していて、文章だけでは関係性が伝わらないと判断したときにも使う。 |
 | doc-coauthoring | skill | 自動（descriptionに合致する文脈で発火） | Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks. |
