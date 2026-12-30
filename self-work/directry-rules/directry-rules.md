@@ -115,7 +115,8 @@ _templates/dev/
 │   ├── capacitor/          ← スマホアプリの初期セット（入れ方は中の README.md）
 │   ├── safe-save/          ← 保存データの安全な読み書き（ウェブ・Python）
 │   ├── test-base/          ← テストの準備と、画面・訳の検査
-│   └── ci/                 ← CI の設定と、スマホで確認する流れ
+│   ├── ci/                 ← CI の設定と、スマホで確認する流れ
+│   └── worker-api/         ← サーバーのひな形（Cloudflare Workers と D1）
 ├── src/
 └── tests/
 ```
