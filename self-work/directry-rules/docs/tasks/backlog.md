@@ -7,8 +7,8 @@
 ## 進行中
 <!-- 1行 = 1成果物（change 1件／未着手フェーズ1つ）。specの開発ステップや手順を1行ずつ並べない。内訳は checklist.md へ（todo-format skill「カードの単位」） -->
 <!-- 項目は `### <テーマ名>` でまとめる。todo-import は状態見出しをカード名に使わないため、テーマ見出しが無いとカード名がプロジェクト名だけになる -->
-<!-- docs/changes/<version>-<change-name>-<日付>/ を作成したら1行追記する（/init-change 手順5） -->
-<!-- 形式（todo-format skill）: - [ ] #<連番> <何をするかの要約> → [docs/changes/<version>-<change-name>-<日付>/proposal.md](../changes/<version>-<change-name>-<日付>/proposal.md) -->
+<!-- docs/changes/<日付>-<change-name>/ を作成したら1行追記する（/init-change 手順5） -->
+<!-- 形式（todo-format skill）: - [ ] #<連番> <何をするかの要約> → [docs/changes/<日付>-<change-name>/proposal.md](../changes/<日付>-<change-name>/proposal.md) -->
 
 ### spec本体雛形と受け入れ条件の記法規約
 - [ ] #1 spec本体の雛形を新設し、受け入れ条件ID・Given/When/Then・MUST/SHOULD/MAY・TBD節を規約化する → [docs/changes/v1.1.0-feat-spec-template-20261027/proposal.md](../changes/v1.1.0-feat-spec-template-20261027/proposal.md)

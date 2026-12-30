@@ -47,7 +47,7 @@ description: |
    - `docs/refs/` は関係者との資料共有用ディレクトリ（空）。
 
 4. **バージョンファイルの作成**
-   - `docs/specs/VERSION` が無ければ作成する（`/init-change` がバージョン算出時に参照する。
+   - `docs/specs/VERSION` が無ければ作成する（リリース時に上げる現在の版。変更ごとには書き換えない。
      詳細: `self-work/directry-rules/directry-rules.md` 4.1、増分判断は `semver` skill）。
    - 初期値はユーザーに尋ねる（新規サブプロジェクトなら通常 `0.1.0`。既存の仕様を後から
      この構成に載せ替える場合は、成熟度に応じた値を一度だけ決めてもらう）。

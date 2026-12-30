@@ -3,7 +3,7 @@ name: todo-propose
 model: opus
 description: |
   対象サブプロジェクトの既存資材（コード・spec・過去のバッチ/ブランチ）を調査したうえで、
-  dev系（docs/specs/あり）なら docs/changes/<version>-<type>-<短い説明>-<日付>/ の
+  dev系（docs/specs/あり）なら docs/changes/<日付>-<type>-<短い説明>/ の
   proposal.md・components.md・checklist.md を、ops系（docs/specs/なし）なら yyyymmdd-<slug>/ の
   order.md・plan.md を埋める。backlog.md への同期も行う。対象項目がNotion起源（page_idを持つ）
   場合は提案書をNotionチケットへ書き戻す（対応するtodo-source-*skillの定義に従う）。
@@ -138,7 +138,7 @@ todo-YYYY-MM-DD.md 自体への書き込み（チェック付け等）は行わ�
 
 **A-1.** `docs/changes/` 配下に対応する変更ディレクトリが無ければ、
 `$HOME/.claude/commands/init-change.md` のワークフロー（change-name確認・重複チェック・
-バージョン算出・テンプレートコピー）に従って作成する。既にあれば流用する。
+ディレクトリ名の確定・テンプレートコピー）に従って作成する。既にあれば流用する。
 
 **A-2.** 手順2の調査結果と依頼内容をもとに、以下を埋める。**見出しは変更しない。**
 
@@ -167,7 +167,7 @@ todo-YYYY-MM-DD.md 自体への書き込み（チェック付け等）は行わ�
 直接ディレクトリが用意されていた等）ここで新規追記する。
 
 ```
-- [ ] <何をするかの要約>（提案中・承認待ち） → [docs/changes/<version>-<change-name>-<日付>/proposal.md](../changes/<version>-<change-name>-<日付>/proposal.md)
+- [ ] <何をするかの要約>（提案中・承認待ち） → [docs/changes/<日付>-<change-name>/proposal.md](../changes/<日付>-<change-name>/proposal.md)
 ```
 
 過去に提案が `backlog.md` に一度も反映されず日次棚卸しから漏れた事例があるため

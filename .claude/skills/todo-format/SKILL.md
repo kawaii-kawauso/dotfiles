@@ -24,6 +24,8 @@ backlog.md の行は、ビューアのカードや `/todo-import` の一覧で**
 | `（<状態>）` | 任意 | `提案中・承認待ち` など。無ければ付けない |
 | `→ <リンク>` | 必須 | 作業ディレクトリの入口ファイルへのパス。区切りは半角スペース付きの ` → ` を1つだけ |
 
+- 新しい `#<連番>` は backlog.md 内の最大値+1。並行するブランチで同じ番号になったときは、後からマージする側が、マージ直前に既定ブランチの最大値+1 へ振り直し、
+  その番号を参照している依存行と PR 本文の `backlog: <リポジトリ名>#<連番>` も直す。
 - 要約に change-name・yyyymmdd-<slug> などの識別子を**書かない**。識別子はリンクのパスに含まれており、
   検索もパスで当たるため重複になる。
 - そのためリンクの表示文字列は `proposal.md` だけに縮めず、パスを省略せずに書く。
@@ -69,7 +71,7 @@ spec の開発ステップや実装手順を、手順ごとに `- [ ]` 行とし
 
 ```
 # dev（/init-change・/todo-propose）
-- [ ] ヘッダーのUndo/Redoボタンを削除 → [docs/changes/<version>-<change-name>-<日付>/proposal.md](../changes/<version>-<change-name>-<日付>/proposal.md)
+- [ ] ヘッダーのUndo/Redoボタンを削除 → [docs/changes/<日付>-<change-name>/proposal.md](../changes/<日付>-<change-name>/proposal.md)
 - [ ] ヘッダーのUndo/Redoボタンを削除（提案中・承認待ち） → [docs/changes/.../proposal.md](../changes/.../proposal.md)
 
 # ops（/init-ops-work）
@@ -97,7 +99,7 @@ spec の開発ステップや実装手順を、手順ごとに `- [ ]` 行とし
 ## 悪い例
 
 ```
-- [ ] docs-user-manual → [docs/changes/v0.16.2-docs-user-manual-20260918/proposal.md](...)   # 識別子だけで内容が無い
+- [ ] docs-user-manual → [docs/changes/20260918-docs-user-manual/proposal.md](...)   # 識別子だけで内容が無い
 - [ ] chore-header-undo-redo-btn — 提案中・承認待ち → [...]                                    # 同上
 - [ ] 修正 → [...]                                                                             # 何を直すか分からない
 ```
