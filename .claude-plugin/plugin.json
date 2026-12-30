@@ -7,9 +7,11 @@
   },
   "skills": [
     "./.claude/skills/artifact-page",
+    "./.claude/skills/blast-radius",
     "./.claude/skills/code-comments",
     "./.claude/skills/code-naming",
     "./.claude/skills/code-review-checklist",
+    "./.claude/skills/correct",
     "./.claude/skills/design-antipatterns",
     "./.claude/skills/diagram",
     "./.claude/skills/doc-coauthoring",
