@@ -61,4 +61,7 @@
 ### 他の開発者のスキルの取り込み
 - [x] #32 繰り返す間違いを防ぐskillと、差分の外の影響を調べるskillをpstackから日本語にして取り込む → [.claude/skills/correct/SKILL.md](../../.claude/skills/correct/SKILL.md)
 
+### 繰り返した作業とミスの書き出し
+- [x] #33 PR本文の1行から2回やった作業と2回踏んだミスを数え、テンプレートの部品候補として書き出すskillを追加する → [.claude/skills/repeat-log/SKILL.md](../../.claude/skills/repeat-log/SKILL.md)
+
 ## 完了（archives/へ移動済み）
