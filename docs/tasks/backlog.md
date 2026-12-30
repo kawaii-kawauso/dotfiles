@@ -27,6 +27,7 @@
 - [x] #37 テストの準備と、画面のはみ出し・色・訳の漏れの検査を、開発テンプレートの部品として足す → [templates/dev/parts/test-base/README.md](../../templates/dev/parts/test-base/README.md)
 - [x] #38 下書きでは走らせない CI の設定と確認の流れを、開発テンプレートの部品として足す → [templates/dev/parts/ci/README.md](../../templates/dev/parts/ci/README.md)
 - [x] #39 確認用と本番を分け、使いすぎを止めるサーバーのひな形を、開発テンプレートの部品として足す → [templates/dev/parts/worker-api/README.md](../../templates/dev/parts/worker-api/README.md)
+- [x] #40 ボタン・入力・窓・知らせの部品を、開発テンプレートの部品として足す → [templates/dev/parts/ui-base/README.md](../../templates/dev/parts/ui-base/README.md)
 
 ### UI/UXレビュースキルの精度向上
 - [x] #11 起動できるアプリはaxe-core等で実測し機械判定項目を確定させる → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
