@@ -61,4 +61,7 @@
 ### コードレビューのリポジトリ固有ルール照合
 - [x] #31 合図の照合コマンドの見逃しと誤ヒットを直し、評価ケースを1件追加する → [.claude/skills/code-review-checklist/references/repo-rules.md](../../.claude/skills/code-review-checklist/references/repo-rules.md)
 
+### 繰り返した作業とミスの書き出し
+- [x] #33 PR本文の1行から2回やった作業と2回踏んだミスを数え、テンプレートの部品候補として書き出すskillを追加する → [.claude/skills/repeat-log/SKILL.md](../../.claude/skills/repeat-log/SKILL.md)
+
 ## 完了（archives/へ移動済み）
