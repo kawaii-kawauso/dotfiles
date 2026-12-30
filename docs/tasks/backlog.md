@@ -24,6 +24,7 @@
 - [x] #34 変更ディレクトリの名前から版番号を外し、版はリリース時に上げる決まりにする → [self-work/directry-rules/docs/changes/20261231-fix-change-dir-version/decisions.md](../../self-work/directry-rules/docs/changes/20261231-fix-change-dir-version/decisions.md)
 - [x] #35 スマホアプリ（Capacitor）の初期セットを、開発テンプレートの部品として足す → [templates/dev/parts/capacitor/README.md](../../templates/dev/parts/capacitor/README.md)
 - [x] #36 読めない保存データを上書きで消さない読み書きを、開発テンプレートの部品として足す → [templates/dev/parts/safe-save/README.md](../../templates/dev/parts/safe-save/README.md)
+- [x] #37 テストの準備と、画面のはみ出し・色・訳の漏れの検査を、開発テンプレートの部品として足す → [templates/dev/parts/test-base/README.md](../../templates/dev/parts/test-base/README.md)
 
 ### UI/UXレビュースキルの精度向上
 - [x] #11 起動できるアプリはaxe-core等で実測し機械判定項目を確定させる → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)

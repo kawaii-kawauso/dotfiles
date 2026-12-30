@@ -58,6 +58,8 @@ description: |
      `$HOME/projects/_templates/dev/parts/capacitor/README.md` の手順で初期セットを入れる。
    - 利用者のデータを端末の中に保存するプロジェクトなら、
      `$HOME/projects/_templates/dev/parts/safe-save/README.md` の手順で保存の部品を入れる。
+   - ブラウザで開く画面を作るプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/test-base/README.md` の手順でテストの土台を入れる。
    - 当てはまるか分からなければ入れずに、完了報告で部品があることを伝える。後からでも入れられる。
 
 6. **完了報告**
