@@ -111,6 +111,8 @@ _templates/dev/
 │           ├── checklist.md
 │           └── specs/
 │               └── README.md   ← delta specの索引・手順（雛形）
+├── parts/                  ← 要るプロジェクトだけが足す部品。`/init-spec` はそのままではコピーしない
+│   └── capacitor/          ← スマホアプリの初期セット（入れ方は中の README.md）
 ├── src/
 └── tests/
 ```
