@@ -1,0 +1,14 @@
+{
+  "name": "server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate:preview": "wrangler d1 migrations apply DB --remote",
+    "migrate:production": "wrangler d1 migrations apply DB --remote --env production",
+    "deploy:preview": "wrangler deploy --env=\"\"",
+    "deploy:production": "wrangler deploy --env production",
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}
