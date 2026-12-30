@@ -114,7 +114,8 @@ _templates/dev/
 ├── parts/                  ← 要るプロジェクトだけが足す部品。`/init-spec` はそのままではコピーしない
 │   ├── capacitor/          ← スマホアプリの初期セット（入れ方は中の README.md）
 │   ├── safe-save/          ← 保存データの安全な読み書き（ウェブ・Python）
-│   └── test-base/          ← テストの準備と、画面・訳の検査
+│   ├── test-base/          ← テストの準備と、画面・訳の検査
+│   └── ci/                 ← CI の設定と、スマホで確認する流れ
 ├── src/
 └── tests/
 ```
