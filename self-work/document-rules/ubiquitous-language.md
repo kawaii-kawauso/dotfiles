@@ -6,7 +6,7 @@ SDD運用で使う語の定義。文書・コマンド・会話ではここの�
 | 用語 | 定義 | 実体 | 使わない語 |
 |---|---|---|---|
 | 大本spec | 仕様の唯一の正解（Single Source of Truth） | `docs/specs/` | 正式仕様、本仕様 |
-| change | 変更1件ぶんの作業単位 | `docs/changes/<version>-<type>-<短い説明>-<日付>/` | 変更チケット |
+| change | 変更1件ぶんの作業単位 | `docs/changes/<日付>-<type>-<短い説明>/` | 変更チケット |
 | proposal | changeの目的・スコープ・受け入れ条件 | `proposal.md` | 企画書 |
 | components | changeの設計。既存構造のどこに手を入れ、どう実装するか | `components.md` | design、設計書 |
 | decisions | 複数案から選ぶ論点の選択肢・比較・決定 | `decisions.md` | — |

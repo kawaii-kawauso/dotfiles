@@ -20,6 +20,9 @@
 - [ ] #9 各リポジトリを1コマンドで立ち上がるようにし、クラウドと手元のコンテナで共通化する（#6 の後） → [docs/tasks/dev-env-plan.md](dev-env-plan.md)
 - [ ] #10 手元の平文の秘密ファイルをシークレット管理に集め、実行時だけ渡す（#9 の後、導入前に要確認） → [docs/tasks/dev-env-plan.md](dev-env-plan.md)
 
+### 新規プロジェクトのテンプレート
+- [x] #33 変更ディレクトリの名前から版番号を外し、版はリリース時に上げる決まりにする → [self-work/directry-rules/docs/changes/20261231-fix-change-dir-version/decisions.md](../../self-work/directry-rules/docs/changes/20261231-fix-change-dir-version/decisions.md)
+
 ### UI/UXレビュースキルの精度向上
 - [x] #11 起動できるアプリはaxe-core等で実測し機械判定項目を確定させる → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
 - [x] #12 出力前に根拠を入力へ再照合し、示せない指摘を要確認へ移す（#11 の後） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
