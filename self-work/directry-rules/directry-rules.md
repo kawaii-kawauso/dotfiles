@@ -117,7 +117,8 @@ _templates/dev/
 │   ├── test-base/          ← テストの準備と、画面・訳の検査
 │   ├── ci/                 ← CI の設定と、スマホで確認する流れ
 │   ├── worker-api/         ← サーバーのひな形（Cloudflare Workers と D1）
-│   └── ui-base/            ← 画面の部品の土台（ボタン・入力・窓・知らせ）
+│   ├── ui-base/            ← 画面の部品の土台（ボタン・入力・窓・知らせ）
+│   └── store-release/      ← ストア公開の準備表と、説明文・画像の検査
 ├── src/
 └── tests/
 ```

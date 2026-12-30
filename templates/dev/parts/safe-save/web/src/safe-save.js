@@ -1,7 +1,7 @@
 // 端末の中（localStorage）への保存。読めないデータや新しい版のデータを、上書きで消さない。
 
 function findNonFiniteNumber(value, path = '') {
-  if (typeof value === 'number') return Number.isFinite(value) ? null : path || '(全体)';
+  if (typeof value === 'number') return Number.isFinite(value) ? null : path || '(全体)'; // i18n-ignore: 開発者向け
   if (value === null || typeof value !== 'object') return null;
   for (const [name, child] of Object.entries(value)) {
     const found = findNonFiniteNumber(child, path ? `${path}.${name}` : name);
@@ -47,10 +47,10 @@ export function createSafeSave({ key, schema, migrate = (data) => data, isValid,
 
   function parse(raw) {
     const saved = JSON.parse(raw);
-    if (!Number.isInteger(saved?.schema)) throw new Error('保存の形の番号が無い');
+    if (!Number.isInteger(saved?.schema)) throw new Error('保存の形の番号が無い'); // i18n-ignore: 開発者向け
     if (saved.schema > schema) return { status: 'newer', data: null };
     const data = saved.schema === schema ? saved.data : migrate(saved.data, saved.schema);
-    if (!isValid(data)) throw new Error('今の形として使えない');
+    if (!isValid(data)) throw new Error('今の形として使えない'); // i18n-ignore: 開発者向け
     return { status: 'ok', data };
   }
 
@@ -95,8 +95,8 @@ export function createSafeSave({ key, schema, migrate = (data) => data, isValid,
     if (refusal) return { ok: false, reason: refusal };
     // JSON にすると NaN と Infinity は黙って null になるので、書く前に止める
     const brokenPath = findNonFiniteNumber(data);
-    if (brokenPath) return { ok: false, reason: 'invalid', detail: `数でない値: ${brokenPath}` };
-    if (!isValid(data)) return { ok: false, reason: 'invalid', detail: '今の形として使えない' };
+    if (brokenPath) return { ok: false, reason: 'invalid', detail: `数でない値: ${brokenPath}` }; // i18n-ignore: 開発者向け
+    if (!isValid(data)) return { ok: false, reason: 'invalid', detail: '今の形として使えない' }; // i18n-ignore: 開発者向け
     try {
       storage.setItem(key, JSON.stringify({ schema, data }));
       return { ok: true };

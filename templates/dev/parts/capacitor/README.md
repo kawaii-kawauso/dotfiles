@@ -52,7 +52,7 @@ Capacitor の部品は依存の追加になるので、入れる前にユーザ�
 
    `closeTopScreen` は、開いている画面を閉じたら `true`、閉じる物が無ければ `false` を返す。
 
-6. `npm run cap:sync` の後に `node --test tests/*.test.mjs` を流す。アイコンと起動画面を自分の絵に替えるまで落ちる
+6. `npm run cap:sync` の後に `node --test tests/*.test.mjs` を流す。アイコンと起動画面を自分の絵に替えるまで落ちるので、Capacitor を入れるのと同じ PR で替える（仮の絵でよい）
 
 ## 版とビルド番号
 
