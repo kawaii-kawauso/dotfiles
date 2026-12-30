@@ -20,7 +20,7 @@ function findNativePlugin(name) {
 export function setupNativeApp({ onBack, onPause, onResume }) {
   if (!isNativeApp()) return false;
   const app = findNativePlugin('App');
-  if (!app) throw new Error('@capacitor/app が入っていない。npm i @capacitor/app の後に npm run cap:sync を流す');
+  if (!app) throw new Error('@capacitor/app が入っていない。npm i @capacitor/app の後に npm run cap:sync を流す'); // i18n-ignore: 開発者向け
   app.addListener('backButton', () => {
     // 終了（exitApp）にすると途中の状態が消えるので、裏へ回すだけにする
     if (!onBack()) app.minimizeApp();
