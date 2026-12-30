@@ -113,7 +113,8 @@ _templates/dev/
 │               └── README.md   ← delta specの索引・手順（雛形）
 ├── parts/                  ← 要るプロジェクトだけが足す部品。`/init-spec` はそのままではコピーしない
 │   ├── capacitor/          ← スマホアプリの初期セット（入れ方は中の README.md）
-│   └── safe-save/          ← 保存データの安全な読み書き（ウェブ・Python）
+│   ├── safe-save/          ← 保存データの安全な読み書き（ウェブ・Python）
+│   └── test-base/          ← テストの準備と、画面・訳の検査
 ├── src/
 └── tests/
 ```
