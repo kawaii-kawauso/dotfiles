@@ -60,6 +60,8 @@ description: |
      `$HOME/projects/_templates/dev/parts/safe-save/README.md` の手順で保存の部品を入れる。
    - ブラウザで開く画面を作るプロジェクトなら、
      `$HOME/projects/_templates/dev/parts/test-base/README.md` の手順でテストの土台を入れる。
+   - GitHub Actions でテストを流すプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/ci/README.md` の手順で入れる。
    - 当てはまるか分からなければ入れずに、完了報告で部品があることを伝える。後からでも入れられる。
 
 6. **完了報告**
