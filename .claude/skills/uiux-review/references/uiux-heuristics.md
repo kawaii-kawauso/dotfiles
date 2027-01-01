@@ -44,6 +44,7 @@ UIUXチェック用スキルの評価軸として利用することを想定し�
 
 23. [認知的ウォークスルー](#23-認知的ウォークスルー)
 24. [フローと認知負荷の設計](#24-フローと認知負荷の設計)
+27. [操作と流れのアンチパターン](#27-操作と流れのアンチパターン)
 
 **運用**
 
@@ -112,7 +113,7 @@ UIUXチェック用スキルの評価軸として利用することを想定し�
 
 - **チェック**: 自由入力を選択式にできないか / 危険な操作に確認があるか / 入力形式を事前に示しているか
 - **NG**: 日付をテキスト入力させて形式エラーを出す
-- **OK**: カレンダーピッカーで選ばせる
+- **OK**: カレンダーピッカーで選ばせる（予約日など、曜日や空きを見て選ぶ日付の場合。生年月日は数字で入力させる。27章の `FORM-13`）
 
 ### 1-6. 記憶より認識
 
@@ -471,7 +472,7 @@ UIUXチェック用スキルの評価軸として利用することを想定し�
 
 **新規追加。** 単一画面では見えない構造の問題。
 
-- 階層が深すぎないか（目安：主要機能まで3タップ以内）
+- 主要機能への道筋が迷わずたどれるか。「3クリック以内」は裏付けの無い決まりで、回数より、各段の名前が分かりやすく、進むほど内容が絞られるかを見る（NN/g, 2019）
 - 現在地が分かるか（パンくず、タブのアクティブ表示）
 - ラベルがユーザーの語彙か（「ソリューション」より「料金」）
 - 404・権限エラーから復帰する導線があるか
@@ -748,16 +749,70 @@ AIの出力は誤りうる・毎回変わる・時間がかかる。従来のUI�
 | 状態 | 押下状態 | クリックが届いた | 16 | `TOKEN-08` `NN-01` |
 | 状態 | 一部読み込みの状態 | 一部のデータはあり、すべてではない | 7 | `STATE-PARTIAL` |
 | 状態 | オフライン状態 | 接続が無いが、これだけは使える | 7 | `STATE-OFFLINE` |
-| 信頼 | マイクロコピー | ボタン・ラベル・エラーの短い文言 | 9 | `COPY-01`〜`COPY-10` |
+| 信頼 | マイクロコピー | ボタン・ラベル・エラーの短い文言 | 9 | `COPY-*` |
 | 信頼 | 社会的証明 | ロゴ・レビュー・ユーザー数 | 10 | `DARK-09` |
 | 信頼 | アンカリング | 最初に見た価格が基準になる | 10 | `DARK-10` |
 | 信頼 | 希少性 | 「残りわずか3個」（本当のときだけ） | 10 | `DARK-03` |
-| 信頼 | ダークパターン | 人をだますデザイン | 10 | `DARK-01`〜`DARK-10` |
+| 信頼 | ダークパターン | 人をだますデザイン | 10・27 | `DARK-*` |
 | 信頼 | 確認羞恥（コンファームシェイミング） | 断る選択肢を自虐的に書かせる | 10 | `DARK-04` |
 | 信頼 | アクセシビリティ | スクリーンリーダーを含む全員が使える | 6 | `A11Y-*` |
 | 信頼 | コントラスト比 | 本文は少なくとも4.5:1 | 6 | `A11Y-P-02` `A11Y-P-03` `THEME-01` |
 | 信頼 | タッチターゲット | iPhoneでは少なくとも44×44pt | 6・17 | `A11Y-O-06` |
 | 信頼 | キーボード操作 | TabとEnterですべて操作できる | 6 | `A11Y-O-01` `A11Y-O-03` `A11Y-O-15` |
+| 操作 | 値を載せたボタン | 値段・個数・足りない数がボタンの文言に入っている | 27 | `COPY-13` |
+| 操作 | 文言の折れ | 短い文言が2行になる・「…」で切れる | 27 | `COPY-14` |
+| 操作 | 謎のアイコン（ミステリーミート） | 押すまで意味の分からないアイコン | 27 | `NORM-05` |
+| 操作 | 状態か動作か分からないボタン | 「ミュート」が今の状態か、押した後か読めない | 27 | `NORM-06` |
+| 操作 | 見間違える部品 | 意味の違う物が、同じ形・色・場所に出る | 27 | `GST-02` |
+| 操作 | 隠れたジェスチャー | スワイプや長押しでしかできない | 27 | `MOB-09` |
+| 操作 | プルダウンの使いすぎ | 入力や一覧の方が速いのにプルダウン | 27 | `FORM-13` |
+| 流れ | 割り込みのモーダル | 頼んでいない窓が作業を止める | 27 | `FLOW-06` `DARK-07` |
+| 流れ | スクロールの乗っ取り（スクロールジャック） | 動かした量や向きと画面の動きが合わない | 27 | `FLOW-07` |
+| 流れ | 終わりに見える画面（偽の底） | 続きがあるのに、そこで終わりに見える | 27 | `GST-12` |
+| 流れ | 勝手に開く新しいタブ | 予告なく別のタブが開き、戻れなくなる | 27 | `IA-08` |
+| 信頼 | 偽装広告 | 広告がボタンや記事に見える | 27 | `DARK-11` |
+| 信頼 | 通貨の混乱 | 専用の通貨で、現実の金額が分からない | 27 | `DARK-12` |
+| 信頼 | 比較の妨害 | プランの条件がそろわず見比べられない | 27 | `DARK-13` |
+
+---
+
+## 27. 操作と流れのアンチパターン
+
+よく見るのに、使う人を迷わせる・止める・待たせる作りを集めた章。見分け方と例外は `uiux-checklist.yaml` の各項目にあり、ここは「なぜ困るか」と「どう直すか」を持つ。流行の見た目から来る物は `design-antipatterns` skill の担当。
+
+形だけで決めつけない。どれも正しく使える場面があるので、例外に当たらないことを確かめてから指摘する。
+
+### 文言とボタン
+
+| id | なぜ困るか | NG例 → 直し方 | 根拠 |
+|---|---|---|---|
+| `COPY-13` | 値が変わると文言が伸び縮みし、折れる・幅がずれる・値段を縦に見比べられない。押せない理由が入ると、押すと何が起きるかが消える | 「400コインで買う」が並ぶ → 左に「400」、ボタンは「買う」。足りないときは押せない見た目にし、値段のそばに「あと600枚」 | 判断。Material 3 は文言を1〜3語・状態で長さを大きく変えないとし、豪州農務省は狭い所では動詞だけとする。一方 Stripe の支払いボタンは「Pay $10.99」、Apple は値段入りの購読ボタンを載せている。そのため禁止ではなく条件で分けた |
+| `COPY-14` | 一目で読めず、並んだボタンの高さがそろわない | 「画面の右上にある地図のボタンを押して、出発しよう。」 → 「右上の地図を押して、出発しよう。」 | Material 3「省略も折り返しもせず、常に1行で全部見せる」（ボタンについて）。見出し・品の名前・知らせに広げたのは判断 |
+| `NORM-05` | アイコンの意味は製品ごとに違い、押して確かめるしかない | 星・旗・吹き出しだけが並ぶ → 下に「お気に入り」「通報」「感想」 | NN/g 2014「ラベルは操作なしで常に見せる」 |
+| `NORM-06` | 状態を推し量る手間がかかり、逆に押す | 「ミュート」だけの切り替え → 消音中の印と「音を出す」のボタン | NN/g 2020。安全なのは状態と動作を2つの部品に分ける形 |
+| `GST-02` | 目の端で見る計器は、隣の似た形とまぎれる。別の時に同じ場所へ出る物も、前の意味で読まれる（後半は判断） | 経験値が、敵の体力と同じ帯・同じ色で画面上部に出る → 隅へ離し、形か色を変え、名前を添える | Game Developer 2016（隣のゲージと曲線が同じで、まぎれやすい例）、Apple HIG「同じ色を違う意味に使わない」 |
+| `FORM-13` | 開く・探す・選ぶの手間が増え、スクロールの先の選択肢に気づかない人もいる | 生年を100件の一覧から選ぶ → 数字の入力欄。「はい／いいえ」のプルダウン → ラジオボタン | NN/g 2017・2026、GOV.UK「公共サービスでは最後の手段」 |
+| `MOB-09` | 手がかりが無いので、機能があること自体に気づかない | 削除が左スワイプだけ → 行の「…」からも削除できる | Apple HIG「独自のジェスチャーを、大事な操作の唯一の手段にしない」、NN/g 2017 |
+
+### 画面の流れ
+
+| id | なぜ困るか | NG例 → 直し方 | 根拠 |
+|---|---|---|---|
+| `FLOW-06` | 用事を忘れさせ、閉じるという余計な用事を増やす | 記事を開いた直後に会員登録の窓 → 読み終わりの位置に案内を置く | NN/g 2017・2019、Apple HIG「はっきりした利点がある時だけ」 |
+| `FLOW-07` | 方向を見失う。長いと不具合と思われ、離れる | 1回の操作で次の全画面へ飛ぶLP → ふつうの縦スクロールに戻し、動きは要素の表示だけにする | NN/g 2023。調査の参加者の過半が、少なくとも軽く方向感を失った |
+| `GST-12` | 続きに気づかず、無いと思って離れる | 画面ぴったりの写真だけのトップ → 写真を低くし、次の見出しを少し見せる | NN/g 2016 |
+| `IA-08` | 戻るボタンが効かず、どこにいるか分からなくなる | 全部のリンクが別タブ → 同じタブで開く。残す物には「新しいタブで開く」と書く | NN/g 2020、WCAG 達成方法 G201（参考扱いで、適合の条件ではない） |
+| `A11Y-P-11` | 読み上げソフトの声が聞こえず、止める場所も探せない | 開くと音楽が鳴る → 鳴らすボタンを置き、押してから鳴らす | WCAG 1.4.2（A） |
+
+### お金と信頼
+
+10章の続き。意図を断定しない、真偽が分からなければ要確認に出す、は10章と同じ。
+
+| id | なぜ困るか | NG例 → 直し方 | 根拠 |
+|---|---|---|---|
+| `DARK-11` | 中身や部品と思って押してしまう | 本物の隣に、広告の大きな「ダウンロード」 → 「広告」と書き、形を変えて離す | Deceptive Design。日本では、広告主が関わった宣伝だと分かりにくい表示は、景表法の告示（2023-10-01施行）の対象になりうる |
+| `DARK-12` | 換算しないと値段が分からず、使いすぎる | 「600ジェム」だけ → 「600ジェム（約480円分）」。必要な数だけ買えるようにする | Deceptive Design（Currency confusion）、EU CPCネットワークの原則 2025（指針。拘束力は無い） |
+| `DARK-13` | 比べるのをあきらめ、目立つ物を選ぶ | 片方だけ税込み、片方は月あたり → 同じ税・同じ期間でそろえる | Deceptive Design（Comparison prevention） |
 
 ---
 
@@ -777,3 +832,8 @@ AIの出力は誤りうる・毎回変わる・時間がかかる。従来のUI�
 - Apple Human Interface Guidelines / Material Design 3
 - web.dev — Core Web Vitals
 - Harry Brignull — Deceptive Design（旧 Dark Patterns）
+- 27章: NN/g — [Icon Usability](https://www.nngroup.com/articles/icon-usability/)、[State-Switch Controls](https://www.nngroup.com/articles/state-switch-buttons/)、[Dropdowns](https://www.nngroup.com/articles/drop-down-menus/)、[Does Your Form Really Need a Dropdown List?](https://www.nngroup.com/articles/dropdown-list/)、[Contextual Swipe](https://www.nngroup.com/articles/contextual-swipe/)、[Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/)、[Popups](https://www.nngroup.com/articles/popups/)、[Scrolljacking 101](https://www.nngroup.com/articles/scrolljacking-101/)、[The Illusion of Completeness](https://www.nngroup.com/articles/illusion-of-completeness/)、[New Browser Windows and Tabs](https://www.nngroup.com/articles/new-browser-windows-and-tabs/)
+- 27章: 設計指針 — [Material 3 Buttons](https://m3.material.io/components/buttons/guidelines)、Apple HIG の [Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures)・[Color](https://developer.apple.com/design/human-interface-guidelines/color)・[Modality](https://developer.apple.com/design/human-interface-guidelines/modality)・[In-app purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)、[GOV.UK Select](https://design-system.service.gov.uk/components/select/)、[豪州農務省 Button](https://design-system.agriculture.gov.au/components/button/content)、[Stripe の支払いボタンの文言](https://stripe.dev/stripe-android/payments-ui-core/com.stripe.android.ui.core/-amount/build-pay-button-label.html)
+- 27章: ゲームの計器 — Robert Tilford, [Perceiving without looking](https://gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision)（2016）
+- 27章: お金と信頼 — Deceptive Design の [Disguised ads](https://deceptive.design/types/disguised-ads/)・[Currency confusion](https://deceptive.design/types/currency-confusion/)・[Comparison prevention](https://deceptive.design/types/comparison-prevention/)・[Sneaking](https://deceptive.design/types/sneaking/)、[EU CPCネットワークの原則](https://commission.europa.eu/document/8af13e88-6540-436c-b137-9853e7fe866a_en)、[消費者庁 ステルスマーケティングQ&A](https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/)
+- 13章: NN/g — [The 3-Click Rule for Navigation Is False](https://www.nngroup.com/articles/3-click-rule/)
