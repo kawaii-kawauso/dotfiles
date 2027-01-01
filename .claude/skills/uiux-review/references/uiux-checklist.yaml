@@ -3,7 +3,7 @@
 # このファイルは「何を見るか」の実行側。
 
 meta:
-  version: "2.5"
+  version: "2.6"
   updated: "2027-01-02"
   companion: uiux-heuristics.md
   id_convention: |
@@ -270,7 +270,9 @@ items:
     category: accessibility
     ref: WCAG 2.4.3 (A)
     check: フォーカス順序が視覚順序と一致する
-    rule: 正の tabindex を使っていない。CSSで視覚順だけ入れ替えていない。tabindex="-1" は正当なので指摘しない
+    rule: >-
+      正の tabindex を使っていない。CSSで視覚順だけ入れ替えていない。tabindex="-1" は正当なので指摘しない。
+      閉じた窓を opacity: 0 や画面の外への移動だけで隠し、見えないまま Tab が入る状態にしていない（visibility: hidden や inert で外す）
     requires: [code]
     auto: true
     severity: medium
@@ -288,6 +290,9 @@ items:
     category: accessibility
     ref: WCAG 2.2.2 (A)
     check: 自動再生・自動スライドを停止できる
+    rule: >-
+      自動で始まり、5秒を超えて続き、ほかの中身と一緒に出ている動きが対象。流れる帯、点滅や脈打ちを続ける札、動き続ける背景も含む。
+      読み込み中だけの表示と、その動きが無いと成り立たない物は対象外
     requires: [code, runtime]
     auto: false
     severity: medium
@@ -335,7 +340,10 @@ items:
     rule: >-
       SC本文は「操作で起動するモーションアニメーションを無効化できる」。prefers-reduced-motion は達成方法(C39/SCR39)。
       AAA なので AA 適合案件では「違反」ではなく推奨として出す。
-      自動開始するモーションは A レベルの 2.2.2 が担当する
+      自動開始するモーションは A レベルの 2.2.2 が担当する。
+      設定時は移動・拡大・回転をやめ、薄さや色の変化は残す。繰り返しは時間を縮めず止める（縮めると速く点滅する）。
+      動きを消したせいで、登場前の opacity: 0 のまま見えなくなる要素が無いかも見る。
+      Flutter は MediaQuery の disableAnimations / reduceMotion を見る。前者は通常のアニメーションを自動で短くするが、repeat() は既定でそのまま動く。後者は自動では何も変えない
     requires: [code]
     auto: true
     severity: low
@@ -1719,6 +1727,88 @@ items:
     auto: false
     severity: medium
 
+  # === 動き（アニメーション）===================================
+  # 長さの目安の出典と、Emil Kowalski のスキル集だけの好みとの切り分けは heuristics 29章。
+  # 静止画からは判定しない（コードか、実際に動く物が要る）。
+  - id: MOTION-01
+    category: motion
+    ref: Apple HIG / NN/g
+    check: 動きに目的があり、何度も使う所では動かしていない
+    rule: >-
+      目的を「押した反応」「どこから来てどこへ行くか」「状態の変化」「急な切り替わりをつなぐ」「使い方の説明」のどれかで言えるか。
+      言えても、キーボードの操作・タブや一覧の行など日に何十回も使う所・読んでいる数字やグラフの描き直しでは、動かさないか色の変化だけにする。
+      スクロールのたびに、どの区画も浮き上がる演出も指摘する（使うなら要る所だけ、1回だけ）
+    requires: [code, runtime]
+    auto: false
+    severity: low
+    note: >-
+      初回の案内・達成の瞬間・ゲームの演出など、たまに見る場面の楽しさは目的に数える。値が変わった所だけを短く示す動きは対象外。
+      使う回数が入力から分からなければ要確認。自動で回るカルーセルは AP-01、スクロールの乗っ取りは FLOW-07 に寄せて片方のみ出す
+
+  - id: MOTION-02
+    category: motion
+    ref: NN/g / Material Design 3
+    check: 動きが短く、出始めでもたつかない
+    rule: >-
+      長さは、遅れ（delay）と順番に出すずらしも足し、最後の物が落ち着くまでで数える。
+      目安は、押した反応 100ms 前後、小さな部品（ツールチップ・メニュー・タブ）300ms 以下、窓・シート・画面の切り替え 500ms 以下。閉じる側は開く側より長くしない。
+      出てくる物に ease-in（ゆっくり動き始める）を、場所の移動に linear（一定の速さ）を使わない。
+      Web は transition / animation の時間と timing-function、Flutter は duration と curve（暗黙のアニメーションは省くと Curves.linear）を見る
+    requires: [code, runtime]
+    auto: false
+    severity: low
+    note: >-
+      去る物の ease-in、回る印・進み具合・流れる帯や、色と透明度だけの変化の linear は指摘しない。
+      OSや標準部品の既定の動き、告知ページの1回きりの演出、ゲームの演出、長押しで貯める動きも対象外。
+      値が部品ごとにばらばらな事象は TOKEN-07、動きのせいで次の操作ができない事象は MOTION-03 に寄せて片方のみ出す
+
+  - id: MOTION-03
+    category: motion
+    ref: Apple HIG / CSS Transitions
+    check: 動いている途中でも操作でき、途中で逆にすると今の位置から折り返す
+    rule: >-
+      動きが終わるまで、ボタンを無効にする・押しても無視する・次の中身を待たせる、をしない。状態は押した時に変え、動きはそれを見せるだけにする。
+      閉じている途中の幕が、後ろの操作をふさいでいないかも見る。
+      Web は isAnimating の見張り、transitionend / animationend や setTimeout を待つ処理、開閉に使う @keyframes（逆にすると最初のコマへ飛ぶ）、
+      Flutter は isAnimating での return、await controller.forward() の後に置いた状態の変更、開閉のたびの forward(from: 0) / reset() を見る
+    requires: [code, runtime]
+    auto: false
+    severity: medium
+    note: >-
+      操作は通り、見た目が飛ぶだけなら low。何度も見る演出は、飛ばせるかを見る。
+      CSS の transition、Flutter の forward() / reverse() と AnimatedContainer などの暗黙のアニメーションは今の値から続くので問題なし。
+      途中で逆にならない1回きりの登場、消えた後の後片付けだけを待つ処理、二重送信を防ぐ無効化（FLOW-03）、ルールとしての待ち時間があるゲームの操作は対象外
+
+  - id: MOTION-04
+    category: motion
+    ref: Apple HIG / NN/g
+    check: 出てくる場所と向きが、きっかけ・閉じ方・進む向きと合っている
+    rule: >-
+      下から出た物は下へ閉じ、「次へ」と「戻る」は逆へ動く。ボタンから開く小さな窓は、そのボタンの側から広がる。
+      Web は transform-origin と translate の符号、Flutter は Transform / ScaleTransition の alignment と Offset の符号を、開く側・閉じる側で見比べる
+    requires: [code, runtime]
+    auto: false
+    severity: low
+    note: 画面の中央に出るモーダルは中央からでよい。透明度だけで出す・閉じる動きは向きを持たないので対象外
+
+  - id: MOTION-05
+    category: motion
+    ref: web.dev / Flutter 公式
+    check: カクつきやすい書き方で動かしていない
+    rule: >-
+      Web は transform と opacity を基本にする。width / height / top / left / margin / padding を動かす物、
+      transition: all と property を省いた transition（同じ意味）、scroll や pointermove のたびに画面を作り直す処理を見る。
+      Flutter は、AnimatedBuilder の builder の中で動きに関係ない部品まで作り直す（child に渡していない）、
+      Opacity ウィジェットや切り抜き（Clip*）の値を動かす、を見る。透明度は FadeTransition / AnimatedOpacity にする
+    requires: [code, runtime]
+    auto: true
+    severity: low
+    note: >-
+      コードから言えるのは「カクつく原因になりうる」まで。実機や開発者ツールで測るまで、カクつくと断定しない。
+      中身に合わせて開く height と、まわりを押しのけない要素1つ（重ねて置いた札や点など）は、測った結果が無ければ指摘しない。
+      transition: all は、意図しない値まで動くので、要素の大きさに関係なく指摘する。
+      will-change は測って問題が出た所だけに使う手段で、無いことを指摘しない
+
   # === 情報アーキテクチャ ======================================
   - id: IA-01
     category: ia
@@ -1956,6 +2046,7 @@ items:
     requires: [code]
     auto: true
     severity: low
+    note: 動きの時間そのものが長すぎる事象は MOTION-02 の担当
 
   - id: TOKEN-08
     category: design_system

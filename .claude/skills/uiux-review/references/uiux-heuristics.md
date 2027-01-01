@@ -47,6 +47,7 @@ UIUXチェック用スキルの評価軸として利用することを想定し�
 26. [量産された飾り（AIが作るUIに多い定型）](#26-量産された飾りaiが作るuiに多い定型)
 27. [操作と流れのアンチパターン](#27-操作と流れのアンチパターン)
 28. [情報デザインの原則（余白・整列・グループ・配色・文字・図表）](#28-情報デザインの原則余白整列グループ配色文字図表)
+29. [動き（アニメーション）](#29-動きアニメーション)
 
 **運用**
 
@@ -295,7 +296,7 @@ UIUXチェック用スキルの評価軸として利用することを想定し�
 - [ ] フォーカスリングが視認できる（`outline: none` の放置がないか）（2.4.7 / AA）。2.4.7 が問うのは「可視インジケータが存在するか」だけで、そのコントラストは 1.4.11（AA）、サイズ・形状は 2.4.13（AAA）が担当する
 - [ ] フォーカス順序が視覚順序と一致（2.4.3 / A）。`tabindex="-1"` は正当なので指摘しない
 - [ ] タブトラップがない（2.1.2 / A）。モーダル内は意図的なトラップが正解であり違反ではない
-- [ ] 自動再生・自動スライドを停止できる（2.2.2 / A）
+- [ ] 自動再生・自動スライドを停止できる（2.2.2 / A）。自動で始まり5秒を超えて続く、流れる帯や点滅も対象
 - [ ] タップ領域が十分な大きさ（**2.2で新設: 2.5.8 / AA、最小 24×24 CSS px**）。ただし例外があり、文中のリンク（Inline）と、間隔が確保されている場合（Spacing: 中心に直径24 CSS pxの円を置いて他と交差しない）は適合する。寸法基準は4系統が併存する — WCAG AA 24 CSS px / WCAG 2.5.5 AAA 44 CSS px / Apple 44pt / Material 3 48dp
 - [ ] **フォーカス中の要素が固定ヘッダー等で完全には隠れない（2.4.11 / AA / 新設）** 部分的な重なりはAAでは許容。全く隠れないことを求めるのは 2.4.12（AAA）
 - [ ] **ドラッグ操作に単一ポインタの代替がある（2.5.7 / AA / 新設）** 例: 並べ替えD&Dに「上へ/下へ」ボタン
@@ -752,6 +753,10 @@ AIの出力は誤りうる・毎回変わる・時間がかかる。従来のUI�
 | 状態 | 一部読み込みの状態 | 一部のデータはあり、すべてではない | 7 | `STATE-PARTIAL` |
 | 状態 | オフライン状態 | 接続が無いが、これだけは使える | 7 | `STATE-OFFLINE` |
 | 見た目 | AIっぽいUI（量産された飾り、slop） | 誰も選んでいない飾りと言葉 | 26 | 26章の表を全部見る |
+| 動き | 動き・アニメーション・モーション | 目的・長さ・途中の操作・向き・カクつき | 29 | 29章の表を全部見る |
+| 動き | イージング | 動き始めと止まり際の速さの付け方 | 29 | `MOTION-02` |
+| 動き | 割り込み | 動いている途中で、止める・逆にする | 29 | `MOTION-03` |
+| 動き | スクロールで出す演出（スクロールフェード） | 下へ進むと中身が浮き上がる | 29 | `MOTION-01` |
 | 見た目 | デザインの原則（余白・整列・グループ・配色・行間・情報量） | まとまりと差を、見た目で伝える基本 | 28 | 28章の「画面での見方」を全部見る |
 | 信頼 | マイクロコピー | ボタン・ラベル・エラーの短い文言 | 9 | `COPY-*` |
 | 信頼 | 社会的証明 | ロゴ・レビュー・ユーザー数 | 10 | `DARK-09` |
@@ -957,6 +962,62 @@ AIに作らせたUIには、誰も選んでいない飾りと言葉が残りや�
 
 ---
 
+## 29. 動き（アニメーション）
+
+動きは、店員の身ぶりに似ている。「こちらです」と一度手で示されれば助かるが、注文のたびに踊られると待たされる。見るのは、要る時だけか、短いか、途中で話しかけられるか、の3つ。
+
+出典は Emil Kowalski のスキル集（19本）。大半は1人のデザイナーの経験則なので、別の出典でも確かめられた物だけを項目にし、自分の言葉でまとめ直した。
+
+「動きを見て」と聞かれたときは、次の表を上から順に全部見る。見分け方と例外は `uiux-checklist.yaml` の各項目にある。
+
+| 確かめること | なぜ困るか | NG例 → 直し方 | id |
+|---|---|---|---|
+| 動きの目的を一言で言えるか。何度も使う所で動かしていないか | 目は動く物に引かれる。毎回の動きは、毎回の待ち時間になる | キー操作で開く検索窓がふわっと出る → すぐ出す。全部の区画がスクロールで浮き上がる → 止める | `MOTION-01` |
+| 短いか。出始めでもたつかないか | 遅い動きは、画面の反応が遅いと受け取られる | メニューが 450ms の ease-in で開く → 200ms の ease-out | `MOTION-02` |
+| 途中で押せるか。途中で逆にすると、その場から折り返すか | 押したのに無視される。見た目が飛んで、何が起きたか分からない | 開ききるまで閉じるボタンが効かない → 見張りを消し、状態は押した時に変える | `MOTION-03` |
+| 出てくる場所と向きが合っているか | どこへ行ったか、進んだのか戻ったのかを見失う | 下から出たシートが右へ消える → 下へ閉じる | `MOTION-04` |
+| カクつきやすい書き方が無いか | 1コマの持ち時間は 60Hz で約16ms。並べ直しや描き直しが毎コマ入ると間に合わない | 本文を押しのける `margin-left` を動かす → 重ねて `transform: translateX()`。`transition: all` → 動かす値だけを書く | `MOTION-05` |
+| 自動で動き続ける物を止められるか | 横で動く物があると、文を読めない人がいる | 流れる帯に止める手段が無い → 停止ボタンを置くか、止めた状態にする | `A11Y-O-05` |
+| 動きを減らす設定で、移動が消え、中身は残るか | 大きな動きで気分が悪くなる人がいる | 設定しても拡大して出る → 透明度だけで出す | `A11Y-O-09` |
+| 隠した物に Tab が入らないか | 見えない所へフォーカスが行き、現在地を見失う | 閉じた窓が `opacity: 0` だけ → `visibility: hidden` も足す。開く時の `visibility` には時間を付けない（直後のフォーカス移動が外れるのを避ける） | `A11Y-O-03` |
+| 長さと緩急の種類が絞られているか | 部品ごとに違うと、別の製品に見える | 180 / 220 / 250 / 275ms が混ざる → 2〜3段に寄せる | `TOKEN-07` |
+
+### 数字の出どころ
+
+目安を超えたことだけで「違反」と書かない。案件に動きの決まりがあれば、そちらを使う。
+
+| 目安 | Emil | ほかの出典 | 扱い |
+|---|---|---|---|
+| 押した反応 100ms 前後 | 100〜160ms | NN/g: 約100ms | 使う |
+| 小さな部品 300ms 以下 | 125〜250ms。原則 300ms 未満 | NN/g: 大きめの変化で 200〜300ms。Material 3: 狭い範囲は 200ms | 使う（300 の線引きは判断） |
+| 窓・シート・画面 500ms 以下 | 200〜500ms | NN/g: 500ms は重荷に感じ始める。Material 3: 広い範囲は 500ms | 使う |
+| 閉じる側を短く | 開く 250ms・閉じる 200ms | NN/g: 300 に対し 200〜250ms。Material 3: 500 に対し 200ms | 使う。同じ長さは指摘しない |
+| 出てくる物に ease-in を使わない | ease-in は全部だめ | NN/g: 基本は ease-out。Material 3: 出る物は減速 | 使う。**去る物は指摘しない**（NN/g も Material 3 も、加速を認めている） |
+| よく使う所では動かさない | 1日100回以上なら動かさない | Apple HIG: 頻繁な操作に動きを足さない。NN/g: よく出る動きほど控えめに | 使う。100回という数は Emil だけなので書かない |
+| スクロールで出す演出 | 区画ごとの繰り返しは外す | NN/g: 500ms を超えると遅く感じる。出すのは1回だけ、スマホでは避ける | 使う |
+
+### 入力ごとに言えること
+
+| 入力 | 言えること | 言えないこと |
+|---|---|---|
+| コード | 長さ・緩急・動かす値・待つ処理・設定への対応 | 気持ちよさ、実際にカクつくか、実際の使う回数 |
+| 操作できる画面 | 途中で押した時のふるまい、見た目の飛び | 別の端末での滑らかさ |
+| 静止画 | なし。動きの項目は出さない | 全部 |
+
+### 項目にしなかった物
+
+| Emil のスキルの内容 | 見送った理由 |
+|---|---|
+| 大きさ0から出す `scale(0)` の禁止、押した時に 0.97 へ縮める、2px のぼかしでつなぐ | 好みの差。使う人が困る根拠を、ほかの出典で確かめられなかった |
+| 決まった曲線（`cubic-bezier`）の指定、CSS 標準の `ease-out` は弱いという判断 | 好みの差。案件の決まりを優先する |
+| 30〜80ms ずつずらして順番に出す、ずらしを等間隔にしない | 数字の裏付けが無い。待たせる害だけを、長さの数え方に含めた |
+| 動きを足す提案（押した反応、楽しさ） | 足す側の指摘は増えやすい。押した状態の見た目が無い事象は `TOKEN-08` にある |
+| 指での引っ張り（速さの引き継ぎ、端の抵抗、捨てる速さ） | 実機で触らないと分からない。代わりの操作は `A11Y-O-08` `MOB-09` にある |
+| `:hover` の動きを、指で使う端末で止める | 害の大きさを確かめられなかった。ホバー頼みの情報は `MOB-05` にある |
+| Motion（ライブラリ）の版ごとの書き方、CSS変数で子を動かす時の重さ | 特定の道具の話で、版が変わると古くなる |
+
+---
+
 ## 参考
 
 - Nielsen Norman Group — 10 Usability Heuristics for User Interface Design
@@ -981,4 +1042,8 @@ AIに作らせたUIには、誰も選んでいない飾りと言葉が残りや�
 - 27章: ゲームの計器 — Robert Tilford, [Perceiving without looking](https://gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision)（2016）
 - 27章: お金と信頼 — Deceptive Design の [Disguised ads](https://deceptive.design/types/disguised-ads/)・[Currency confusion](https://deceptive.design/types/currency-confusion/)・[Comparison prevention](https://deceptive.design/types/comparison-prevention/)・[Sneaking](https://deceptive.design/types/sneaking/)、[EU CPCネットワークの原則](https://commission.europa.eu/document/8af13e88-6540-436c-b137-9853e7fe866a_en)、[消費者庁 ステルスマーケティングQ&A](https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/)
 - 28章: 齋藤芳子・茂登山清文 監修、遠藤潤一・齋藤芳子 執筆『研究を視覚的に伝える 学術情報デザインの基礎［増補改訂版］』名古屋大学高等教育研究センター、2016 — [配布ページ](https://web.cshe.nagoya-u.ac.jp/publication/handbook/)・[PDF](https://web.cshe.nagoya-u.ac.jp/publication/handbook/img/design_fundation.pdf)。W3C — [Understanding 1.4.8](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)・[Understanding 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+- 29章: Emil Kowalski — [skills](https://github.com/emilkowalski/skills)（MIT License, Copyright (c) 2026 Emil Kowalski。要約のみで、文は写していない）
+- 29章: NN/g — [Executing UX Animations: Duration and Motion Characteristics](https://www.nngroup.com/articles/animation-duration/)（2020）・[The Role of Animation and Motion in UX](https://www.nngroup.com/articles/animation-purpose-ux/)（2020）・[Scroll Fading 101](https://www.nngroup.com/articles/scroll-fading-101/)（2023）
+- 29章: 設計指針 — Apple HIG [Motion](https://developer.apple.com/design/human-interface-guidelines/motion)、Material 3 [Easing and duration](https://m3.material.io/styles/motion/easing-and-duration)（保守は終了し、ばねの仕組みへ移行中と書かれている）
+- 29章: 実装 — [web.dev](https://web.dev/articles/animations-guide)、[CSS Transitions](https://www.w3.org/TR/css-transitions-1/)・[CSS Animations](https://www.w3.org/TR/css-animations-1/)、Flutter の [Performance best practices](https://docs.flutter.dev/perf/best-practices)・[AnimationController.forward](https://api.flutter.dev/flutter/animation/AnimationController/forward.html)・[AnimationBehavior](https://api.flutter.dev/flutter/animation/AnimationBehavior.html)・[reduceMotion](https://api.flutter.dev/flutter/widgets/MediaQueryData/reduceMotion.html)、W3C [Understanding 2.2.2](https://www.w3.org/WAI/WCAG21/Understanding/pause-stop-hide.html)
 - 13章: NN/g — [The 3-Click Rule for Navigation Is False](https://www.nngroup.com/articles/3-click-rule/)
