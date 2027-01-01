@@ -44,6 +44,7 @@ UIUXチェック用スキルの評価軸として利用することを想定し�
 
 23. [認知的ウォークスルー](#23-認知的ウォークスルー)
 24. [フローと認知負荷の設計](#24-フローと認知負荷の設計)
+26. [量産された飾り（AIが作るUIに多い定型）](#26-量産された飾りaiが作るuiに多い定型)
 27. [操作と流れのアンチパターン](#27-操作と流れのアンチパターン)
 
 **運用**
@@ -749,6 +750,7 @@ AIの出力は誤りうる・毎回変わる・時間がかかる。従来のUI�
 | 状態 | 押下状態 | クリックが届いた | 16 | `TOKEN-08` `NN-01` |
 | 状態 | 一部読み込みの状態 | 一部のデータはあり、すべてではない | 7 | `STATE-PARTIAL` |
 | 状態 | オフライン状態 | 接続が無いが、これだけは使える | 7 | `STATE-OFFLINE` |
+| 見た目 | AIっぽいUI（量産された飾り、slop） | 誰も選んでいない飾りと言葉 | 26 | 26章の表を全部見る |
 | 信頼 | マイクロコピー | ボタン・ラベル・エラーの短い文言 | 9 | `COPY-*` |
 | 信頼 | 社会的証明 | ロゴ・レビュー・ユーザー数 | 10 | `DARK-09` |
 | 信頼 | アンカリング | 最初に見た価格が基準になる | 10 | `DARK-10` |
@@ -773,6 +775,58 @@ AIの出力は誤りうる・毎回変わる・時間がかかる。従来のUI�
 | 信頼 | 偽装広告 | 広告がボタンや記事に見える | 27 | `DARK-11` |
 | 信頼 | 通貨の混乱 | 専用の通貨で、現実の金額が分からない | 27 | `DARK-12` |
 | 信頼 | 比較の妨害 | プランの条件がそろわず見比べられない | 27 | `DARK-13` |
+
+---
+
+## 26. 量産された飾り（AIが作るUIに多い定型）
+
+AIに作らせたUIには、誰も選んでいない飾りと言葉が残りやすい。見方は一言で「意味のない物を消し、残した物をそろえる」。引っ越しの荷造りと同じで、まず捨て、残した物の置き場所を決める。
+
+**根拠の強さ**: 大半は1人のデザイナー（gokhan）の経験則で、作者自身が「どのルールも盲目的に従うべきではない」と書いている。調査や標準で裏が取れているのは次の3つ。それ以外を「違反」「NG」と断定しない。
+
+- キラキラのアイコン（`NORM-05`）: NN/g の2024年の調査では、107件の回答でAIと結び付けた人はいなかった。同じ記事は、AI機能への使用を当面は認めている
+- 読み込み中のずれ（`PERF-03`）: web.dev は CLS 0.1 以下を勧めている
+- 色の使い方（`DECO-05`）: WCAG 1.4.1 は色だけで伝えないことを求める。色を絞っても文字や形は添える（`A11Y-P-04`）
+
+**指摘する前の問い**: 「この飾りは何を伝えているか」を1文で言えるか。言えれば残す。例: カード左端の色の線は、公式・コミュニティの種別を表すなら意味があり、全カード同じ色なら飾り。
+
+「AIっぽいUIになっていないか」と聞かれたときは、次の表を上から順に全部見る。
+
+| 確かめること | id |
+|---|---|
+| **飾り** | |
+| 左端だけの色の線を飾りに使っていないか | `AP-08` |
+| 紫のグラデーションや光る影が無いか | `AP-08` `AP-09` `AP-10` |
+| 札は例外だけに付いているか | `DECO-06` |
+| 絵文字をアイコン代わりにしていないか | `DECO-03` |
+| 「Live」の点は本当に進行中のものだけか | `DECO-02` |
+| 見出しの上に、内容の重なる小さなラベルが無いか | `DECO-01` |
+| 写真の代わりに絵を描いていないか | `DECO-04` |
+| AI機能の入口がキラキラのアイコンだけになっていないか | `NORM-05` |
+| 色分けに意味があるか | `DECO-05` |
+| 枠の中に枠が無いか | `GST-06` |
+| **言葉と数字** | |
+| 無くても操作できる説明文が無いか | `COPY-09` |
+| 広告風の見出しや、AIがよく使う言葉が無いか | `COPY-11` |
+| ボタンに動作が書いてあるか | `COPY-01` |
+| 見慣れない記号が無いか | `COPY-12` |
+| 利用者数などの数字に出どころがあるか | `DARK-09` |
+| 日付と金額の書き方が1つか | `TERM-02` |
+| **見た目の統一** | |
+| 文字の大きさの種類が少ないか | `TOKEN-03` |
+| 同じ役割に同じ部品を使っているか | `GST-02` `TOKEN-09` |
+| 目立つボタンは1つか | `NN-08` |
+| ページの幅がそろっているか | `GST-11` |
+| 端がそろっているか | `GST-03` |
+| **動きと操作** | |
+| モーダルの上にモーダルを開かないか | `FLOW-05` |
+| 読み込み中に画面がずれないか | `PERF-03` |
+| 行やカードの全体が押せるか | `NORM-04` |
+| 取得が終わる前に「まだありません」を出さないか | `STATE-LOADING` |
+| カーソルを乗せると変化するか | `TOKEN-08` |
+
+- 元のルールのうち「スクロールバーを細くする」は項目にしない。標準のスクロールバーはOSの設定に従い、細くするとつかみにくくなるため
+- 「見直してさらに削る」「実在するアプリを調べる」は作り方の話で、画面から判定できないため項目にしない
 
 ---
 
@@ -832,6 +886,9 @@ AIの出力は誤りうる・毎回変わる・時間がかかる。従来のUI�
 - Apple Human Interface Guidelines / Material Design 3
 - web.dev — Core Web Vitals
 - Harry Brignull — Deceptive Design（旧 Dark Patterns）
+- gokhan（@gkurttech）— How to unslop your UI パート1〜3（X, 2026-12-24〜27）
+  https://x.com/gkurttech/status/2136014514784989589 / https://x.com/gkurttech/status/2136422260567314558 / https://x.com/gkurttech/status/2137095387035128179
+- Nielsen Norman Group — AI Sparkles Icon Problem（2024）https://nngroup.com/articles/ai-sparkles-icon-problem/
 - 27章: NN/g — [Icon Usability](https://www.nngroup.com/articles/icon-usability/)、[State-Switch Controls](https://www.nngroup.com/articles/state-switch-buttons/)、[Dropdowns](https://www.nngroup.com/articles/drop-down-menus/)、[Does Your Form Really Need a Dropdown List?](https://www.nngroup.com/articles/dropdown-list/)、[Contextual Swipe](https://www.nngroup.com/articles/contextual-swipe/)、[Modal & Nonmodal Dialogs](https://www.nngroup.com/articles/modal-nonmodal-dialog/)、[Popups](https://www.nngroup.com/articles/popups/)、[Scrolljacking 101](https://www.nngroup.com/articles/scrolljacking-101/)、[The Illusion of Completeness](https://www.nngroup.com/articles/illusion-of-completeness/)、[New Browser Windows and Tabs](https://www.nngroup.com/articles/new-browser-windows-and-tabs/)
 - 27章: 設計指針 — [Material 3 Buttons](https://m3.material.io/components/buttons/guidelines)、Apple HIG の [Gestures](https://developer.apple.com/design/human-interface-guidelines/gestures)・[Color](https://developer.apple.com/design/human-interface-guidelines/color)・[Modality](https://developer.apple.com/design/human-interface-guidelines/modality)・[In-app purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)、[GOV.UK Select](https://design-system.service.gov.uk/components/select/)、[豪州農務省 Button](https://design-system.agriculture.gov.au/components/button/content)、[Stripe の支払いボタンの文言](https://stripe.dev/stripe-android/payments-ui-core/com.stripe.android.ui.core/-amount/build-pay-button-label.html)
 - 27章: ゲームの計器 — Robert Tilford, [Perceiving without looking](https://gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision)（2016）

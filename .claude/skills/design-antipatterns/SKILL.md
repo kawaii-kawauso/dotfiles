@@ -42,6 +42,6 @@ description: 流行が去ると「手抜き」「押し付け」と嫌われる�
   改善案: 具体的な変更
 ```
 
-uiux-review と同時に使う場合、AP-02 は同skillの `DARK-*`、AP-04/AP-05 はコントラスト項目と同じ事象になる。重複する場合は uiux-review 側の id で1件だけ出す。
+uiux-review と同時に使う場合、AP-02 は同skillの `DARK-*`、AP-04/AP-05 はコントラスト項目、AP-08 の絵文字は `DECO-03`、「シームレスな体験」などの文言は `COPY-11` と同じ事象になる。重複する場合は uiux-review 側の id で1件だけ出す。
 
 出典: やかん「嫌われるデザインの歴史」(Zenn, 2026-10-06) https://zenn.dev/blackmose/articles/de0170a13be930 。代わりにどうするかの列は記事にほぼ記載がないため、本skillで補った。
