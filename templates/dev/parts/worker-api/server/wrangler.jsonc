@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // <...> は置き換える。何も付けずに deploy すると確認用に出る。本番は --env production を付けたときだけ
+  "name": "<app-name>-preview",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // 版ごとの URL からも同じデータベースに書けてしまうので、出さない
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": { "ALLOWED_ORIGINS": "http://localhost:8000", "DAILY_BUDGET": "100" },
+  "d1_databases": [{ "binding": "DB", "database_name": "<app-name>-preview", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "ratelimits": [{ "name": "LINE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
+  "env": {
+    // ここの設定は上から引き継がれない。片方に足したら、もう片方にも足す（test/config.test.js が見つける）
+    "production": {
+      "name": "<app-name>",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": { "ALLOWED_ORIGINS": "https://<app-domain>", "DAILY_BUDGET": "1000" },
+      "d1_databases": [{ "binding": "DB", "database_name": "<app-name>", "database_id": "11111111-1111-1111-1111-111111111111" }],
+      "ratelimits": [{ "name": "LINE_LIMITER", "namespace_id": "2001", "simple": { "limit": 120, "period": 60 } }]
+    }
+  }
+}

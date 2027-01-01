@@ -47,13 +47,30 @@ description: |
    - `docs/refs/` は関係者との資料共有用ディレクトリ（空）。
 
 4. **バージョンファイルの作成**
-   - `docs/specs/VERSION` が無ければ作成する（`/init-change` がバージョン算出時に参照する。
+   - `docs/specs/VERSION` が無ければ作成する（リリース時に上げる現在の版。変更ごとには書き換えない。
      詳細: `self-work/directry-rules/directry-rules.md` 4.1、増分判断は `semver` skill）。
    - 初期値はユーザーに尋ねる（新規サブプロジェクトなら通常 `0.1.0`。既存の仕様を後から
      この構成に載せ替える場合は、成熟度に応じた値を一度だけ決めてもらう）。
    - `v` プレフィックスは付けず、プレーンテキスト1行（例: `0.1.0`）で書き込む。
 
-5. **完了報告**
+5. **部品の追加（当てはまるときだけ）**
+   - ウェブの画面をスマホアプリ（Android・iPhone）にするプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/capacitor/README.md` の手順で初期セットを入れる。
+   - 利用者のデータを端末の中に保存するプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/safe-save/README.md` の手順で保存の部品を入れる。
+   - ブラウザで開く画面を作るプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/test-base/README.md` の手順でテストの土台を入れる。
+   - GitHub Actions でテストを流すプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/ci/README.md` の手順で入れる。
+   - Cloudflare Workers でサーバーを作るプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/worker-api/README.md` の手順で入れる。
+   - 素の JavaScript で画面を作るプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/ui-base/README.md` の手順で入れる。
+   - App Store か Google Play に出すプロジェクトなら、
+     `$HOME/projects/_templates/dev/parts/store-release/README.md` の手順で入れる。
+   - 当てはまるか分からなければ入れずに、完了報告で部品があることを伝える。後からでも入れられる。
+
+6. **完了報告**
    - 作成したファイル・ディレクトリの一覧をユーザーに報告する。
 
 ## 注意事項

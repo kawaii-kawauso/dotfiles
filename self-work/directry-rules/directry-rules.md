@@ -71,43 +71,28 @@ tests/                      # 受け入れ条件を検証するテスト
 `docs/specs/` `docs/tasks/` 構成が実際にはほとんどのサブプロジェクトで整備されていない（2章参照）ことを受け、初期セットアップを素早く行うための以下のコマンドを追加する。
 
 1. **`/init-spec`** : プロジェクト全体の初期ディレクトリ構成（トップレベル `CLAUDE.md` が前提とする `docs/specs/`・`docs/tasks/`・`src/`・`tests/` 一式）をスケルトンとして作成する。
-2. **`/init-change`** : `docs/changes/<version>-<type>-<短い説明>-<日付>/`（例: `v0.2.0-feat-add-login-api-20260812`）配下に `proposal.md`・`components.md`・`decisions.md`・`checklist.md`・`specs/`（delta spec用）の雛形一式を作成する。`/explore` → `/todo-propose` の前段として、または `/todo-propose` を使わず手動で変更作業を始める際の初期化コマンドとして使う。
+2. **`/init-change`** : `docs/changes/<日付>-<type>-<短い説明>/`（例: `20260812-feat-add-login-api`）配下に `proposal.md`・`components.md`・`decisions.md`・`checklist.md`・`specs/`（delta spec用）の雛形一式を作成する。`/explore` → `/todo-propose` の前段として、または `/todo-propose` を使わず手動で変更作業を始める際の初期化コマンドとして使う。
 
-### 4.1 change-nameのバージョニング（2026-08-12 改定）
+### 4.1 変更ディレクトリの名前と版の付け方
 
-当初は「4桁連番-日付-change-name」（例: `0001-20260805-add-login-api`）だったが、以下の3点を理由に改定した。
+**フォーマット**: `<日付8桁>-<type>-<短い説明>`（例: `20260812-feat-add-login-api`）
 
-1. **先頭4桁を「意味のあるバージョン」にしたい**: 単なる連番ではなく、そのサブプロジェクトの
-   `docs/specs/`（仕様そのもの）のSemVerバージョンを指すようにする。判断ルールは `semver` skill
-   （`~/.claude/skills/semver/`、出典: tohoho-webのSemVer解説）を参照する。
-2. **`<type>-<短い説明>` はGitHubのコミット名としてそのまま使えるようにしたい**: Conventional Commits
-   準拠のtype（`feat` `fix` `docs` `chore` `refactor` 等）を先頭に付けたスラッグにする。
-   実際にcommitする際は `<type>: <説明>`（コロン+半角スペース）に変換する。
-3. **日付は末尾に置く**: ディレクトリ名の先頭（＝一覧の並び順の主キー）はバージョンにしたいため、
-   日付は末尾に回す。
+- **日付**: 作成日。先頭に置くので、一覧の辞書順がそのまま時系列になる。
+- **`<type>-<短い説明>`（change-name）**: Conventional Commits 準拠のtype（`feat` `fix` `docs` `chore` `refactor` 等）を
+  先頭に付けたスラッグ。commitする際は `<type>: <説明>`（コロン+半角スペース）に変換する。全体で概ね20文字以内を
+  目安にし、詳細は `proposal.md` の見出し・本文で説明する。
+- **版は入れない**: 並行するブランチが同じ `docs/specs/VERSION` から次の番号を計算すると、同じ番号のディレクトリが
+  複数できる。ディレクトリ名が違うので Git の競合にもならず、気づかないままマージされる。
+- **既存ディレクトリは凍結**: 旧フォーマット（`<version>-<type>-<短い説明>-<日付>`、4桁連番-日付-change-name）で
+  作成済みのディレクトリはリネームしない。旧→新が混在する期間が生じるのは許容する。
 
-**新フォーマット**: `<version>-<type>-<短い説明>-<日付8桁>`（例: `v0.2.0-feat-add-login-api-20260812`）
+**版（`docs/specs/VERSION`）の上げ方**:
 
-- **`<version>`**: `docs/specs/VERSION`（`/init-spec` が作成するプレーンテキスト1行、初期値は開発者が
-  そのサブプロジェクトの成熟度に応じて一度だけ決める。目安: 本番運用済みで大きな仕様変更が
-  一段落している→`1.0.0`、まだ仕様が変わり続けているPoC・開発中→`0.x.0`）を現在値とし、
-  そこに `<type>` から導かれる増分（`semver` skill参照）を適用した値。
-- **`<type>`**: Conventional Commitsのtype（`feat`=MINOR, `fix`=PATCH, `docs`/`chore`/`refactor`等=PATCH,
-  破壊的変更は末尾`!`または本文`BREAKING CHANGE:`でMAJOR）。
-- **バージョン確定のタイミング**: `/init-change` 実行時は開発者の自己申告で暫定決定し、
-  変更が完了・正式反映される時点（`/archive` 実行時。ただしバージョン確定自体は `/archive` の
-  チェック対象に含めていないため、引き続き人間判断で行う。2026-08-24 `/archive` 実装）で
-  実際の差分から確定・必要なら訂正する。訂正でディレクトリ名（バージョン部分）が変わる場合は、
-  他ドキュメントからの相対リンク・パス参照を全文検索して更新すること
-  （`changes/0001-20260812-docs-naming-rules/proposal.md` 4章の手順を流用できる）。
-- **`change-name` は `<type>-<短い説明>` 全体で概ね20文字以内を目安にする。** 内容の詳細は
-  ディレクトリ名ではなく `proposal.md` の見出し・本文で説明すればよい。
-- **既存ディレクトリは凍結**: <project-a>の `0001-ui-final-check` 等、旧フォーマット
-  （4桁連番-日付-change-name）で既に作成済みのディレクトリはリネームしない。新フォーマットは
-  「今後そのサブプロジェクトで新規作成するchangeから」適用する。旧→新が混在する期間が生じるのは許容する。
-- **既知のトレードオフ**: バージョンが2桁以上になると（例: `v0.9.0` と `v0.10.0`）、
-  ディレクトリ名の単純な辞書順ソートは時系列と一致しなくなる。時系列で並べたい場合は
-  末尾の日付部分を見る。
+- `/init-spec` がプレーンテキスト1行で作る。初期値は成熟度に応じて一度だけ決める（目安: 本番運用済みで大きな仕様変更が
+  一段落している→`1.0.0`、まだ仕様が変わり続けているPoC・開発中→`0.x.0`）。
+- 変更ごとのブランチでは書き換えない。リリースするときに、既定ブランチで1回だけ上げる。
+- 増分は、前のリリースから入った変更のうち最も大きいtypeで決める（`semver` skill。例: `fix` 3件と `feat` 1件なら MINOR を1つ）。
+- どの変更がどの版に入ったかは、VERSION を上げたコミットまでの履歴で辿る。
 
 上記2コマンドが生成する雛形は、`projects/_templates/dev/` として実体化済み：
 
@@ -126,6 +111,14 @@ _templates/dev/
 │           ├── checklist.md
 │           └── specs/
 │               └── README.md   ← delta specの索引・手順（雛形）
+├── parts/                  ← 要るプロジェクトだけが足す部品。`/init-spec` はそのままではコピーしない
+│   ├── capacitor/          ← スマホアプリの初期セット（入れ方は中の README.md）
+│   ├── safe-save/          ← 保存データの安全な読み書き（ウェブ・Python）
+│   ├── test-base/          ← テストの準備と、画面・訳の検査
+│   ├── ci/                 ← CI の設定と、スマホで確認する流れ
+│   ├── worker-api/         ← サーバーのひな形（Cloudflare Workers と D1）
+│   ├── ui-base/            ← 画面の部品の土台（ボタン・入力・窓・知らせ）
+│   └── store-release/      ← ストア公開の準備表と、説明文・画像の検査
 ├── src/
 └── tests/
 ```

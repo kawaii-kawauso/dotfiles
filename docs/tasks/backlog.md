@@ -20,6 +20,16 @@
 - [ ] #9 各リポジトリを1コマンドで立ち上がるようにし、クラウドと手元のコンテナで共通化する（#6 の後） → [docs/tasks/dev-env-plan.md](dev-env-plan.md)
 - [ ] #10 手元の平文の秘密ファイルをシークレット管理に集め、実行時だけ渡す（#9 の後、導入前に要確認） → [docs/tasks/dev-env-plan.md](dev-env-plan.md)
 
+### 新規プロジェクトのテンプレート
+- [x] #34 変更ディレクトリの名前から版番号を外し、版はリリース時に上げる決まりにする → [self-work/directry-rules/docs/changes/20261231-fix-change-dir-version/decisions.md](../../self-work/directry-rules/docs/changes/20261231-fix-change-dir-version/decisions.md)
+- [x] #35 スマホアプリ（Capacitor）の初期セットを、開発テンプレートの部品として足す → [templates/dev/parts/capacitor/README.md](../../templates/dev/parts/capacitor/README.md)
+- [x] #36 読めない保存データを上書きで消さない読み書きを、開発テンプレートの部品として足す → [templates/dev/parts/safe-save/README.md](../../templates/dev/parts/safe-save/README.md)
+- [x] #37 テストの準備と、画面のはみ出し・色・訳の漏れの検査を、開発テンプレートの部品として足す → [templates/dev/parts/test-base/README.md](../../templates/dev/parts/test-base/README.md)
+- [x] #38 下書きでは走らせない CI の設定と確認の流れを、開発テンプレートの部品として足す → [templates/dev/parts/ci/README.md](../../templates/dev/parts/ci/README.md)
+- [x] #39 確認用と本番を分け、使いすぎを止めるサーバーのひな形を、開発テンプレートの部品として足す → [templates/dev/parts/worker-api/README.md](../../templates/dev/parts/worker-api/README.md)
+- [x] #40 ボタン・入力・窓・知らせの部品を、開発テンプレートの部品として足す → [templates/dev/parts/ui-base/README.md](../../templates/dev/parts/ui-base/README.md)
+- [x] #41 ストア公開の準備表と、説明文・画像の検査を、開発テンプレートの部品として足す → [templates/dev/parts/store-release/README.md](../../templates/dev/parts/store-release/README.md)
+
 ### UI/UXレビュースキルの精度向上
 - [x] #11 起動できるアプリはaxe-core等で実測し機械判定項目を確定させる → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
 - [x] #12 出力前に根拠を入力へ再照合し、示せない指摘を要確認へ移す（#11 の後） → [docs/tasks/uiux-review-brushup-plan.md](uiux-review-brushup-plan.md)
@@ -31,6 +41,7 @@
 - [x] #22 公式のdesignプラグイン4スキル（design-critique・accessibility-review・design-system・ux-copy）にあってuiux-reviewに無い観点を取り込む → [.claude/skills/uiux-review/SKILL.md](../../.claude/skills/uiux-review/SKILL.md)
 - [x] #28 法則・思考・流れ・状態・信頼の50語のうちチェックリストに無い観点を足し、用語からidを引く早見表を置く → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
 - [x] #30 AIっぽいUIを避けるチェックリストのうち、チェックリストに無い観点を足す → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
+- [x] #42 操作と流れのアンチパターン14項目を出典つきで足し、重なる項目を補う → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
 - [ ] #23 手順書の食い違い4点を直す（WALK-*のrequiresにcodeが無い、runtimeが無いときの書き方が無い、codeで代替したときの確信度がinferred以上で確定も許す、深刻度の±1補正が任意か必須か読めない） → [.claude/skills/uiux-review/references/uiux-checklist.yaml](../../.claude/skills/uiux-review/references/uiux-checklist.yaml)
 
 ### ハーネス設定の不要物の整理
@@ -55,5 +66,14 @@
 - [x] #26 計画・判断待ちのページを毎回同じテンプレートから作り、不満が出たらテンプレートも直すskillを追加する → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
 - [x] #29 artifact-pageで、載せる物と問いをテンプレートを埋める前に決め、公開前に中身とuiux-reviewを確かめる手順に直す → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
 - [ ] #27 【ユーザーが操作】claude.aiで会話の横に見本ページ（https://claude.ai/artifact/J8UGxvpbTqzXNKX62Y6DJ5 、room宣言済み）を開き、「この選び方を送る」を押して、選択文がチャット欄に入るか「Claudeに渡した」と出れば完了。ボタンが出ない・送れないときは、ページに出た理由の文をチャットでClaudeに伝える（直し方はSKILL.mdの「送るボタンが出ないとき」） → [.claude/skills/artifact-page/SKILL.md](../../.claude/skills/artifact-page/SKILL.md)
+
+### コードレビューのリポジトリ固有ルール照合
+- [x] #31 合図の照合コマンドの見逃しと誤ヒットを直し、評価ケースを1件追加する → [.claude/skills/code-review-checklist/references/repo-rules.md](../../.claude/skills/code-review-checklist/references/repo-rules.md)
+
+### 他の開発者のスキルの取り込み
+- [x] #32 繰り返す間違いを防ぐskillと、差分の外の影響を調べるskillをpstackから日本語にして取り込む → [.claude/skills/correct/SKILL.md](../../.claude/skills/correct/SKILL.md)
+
+### 繰り返した作業とミスの書き出し
+- [x] #33 PR本文の1行から2回やった作業と2回踏んだミスを数え、テンプレートの部品候補として書き出すskillを追加する → [.claude/skills/repeat-log/SKILL.md](../../.claude/skills/repeat-log/SKILL.md)
 
 ## 完了（archives/へ移動済み）

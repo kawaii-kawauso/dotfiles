@@ -1,0 +1,33 @@
+name: Test
+
+# 下書きの PR では走らせず、ready にしたときに走らせる。確認の往復は下書きのまま行い、分数を使わない。
+# paths で絞らない。必須チェックにした場合、絞りで起動しなかった PR はチェック待ちのまま入れられなくなる。
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 続けて push したら、古い実行を取り消す
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    # 止まらなくなったテストが、既定の6時間ぶんの分数を使わないようにする
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # 依存とブラウザは pretest（test-base の部品）がそろえる
+      - run: npm test

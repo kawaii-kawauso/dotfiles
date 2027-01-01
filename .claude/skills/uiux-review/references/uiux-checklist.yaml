@@ -4,7 +4,7 @@
 
 meta:
   version: "2.4"
-  updated: "2026-12-28"
+  updated: "2027-01-01"
   companion: uiux-heuristics.md
   id_convention: |
     <PREFIX>-<NN> を原則とする。A11Y-* のみ POUR の4区分を挟んで <PREFIX>-<P|O|U|R>-<NN>。
@@ -227,6 +227,18 @@ items:
     requires: [runtime, code]
     auto: false
     severity: medium
+
+  - id: A11Y-P-11
+    category: accessibility
+    ref: WCAG 1.4.2 (A)
+    check: 音が勝手に鳴り続けない
+    rule: >-
+      3秒を超えて自動で鳴る音には、止める手段か、端末全体とは別に音量を下げる手段がある。
+      自動では鳴らさず、押してから鳴らすのが望ましい
+    requires: [code, runtime]
+    auto: false
+    severity: medium
+    note: 動く物の停止は A11Y-O-05 の担当。音の無い動画の自動再生は対象外
 
   # === アクセシビリティ / 操作可能 =============================
   - id: A11Y-O-01
@@ -561,10 +573,11 @@ items:
     category: heuristic
     ref: Nielsen 5
     check: そもそも誤入力できない設計になっている
-    rule: 自由入力を選択式に、危険操作に確認、入力形式を事前提示
+    rule: 候補から選ぶしかない値は選択式に、危険操作に確認、入力形式を事前提示
     requires: [screenshot, code]
     auto: false
     severity: medium
+    note: 本人が覚えている値まで選択式にして遅くする事象は FORM-13 の担当
 
   - id: NN-06
     category: heuristic
@@ -686,6 +699,32 @@ items:
     auto: false
     severity: medium
 
+  - id: FLOW-06
+    category: flow
+    ref: NN/g
+    check: 頼まれていないモーダルで、していることを止めていない
+    rule: >-
+      開いた直後・ログイン直後・入力や支払いの途中に、会員登録・評価・アプリの案内などを重ねない。
+      今の操作に要る確認や、放っておくと損をする知らせだけをモーダルにし、ほかは画面の中の帯か、用事が済んだ後に出す。
+      モーダルの中で決めるのに、後ろに隠れた情報が要る状態も避ける
+    requires: [flow, runtime, code]
+    auto: false
+    severity: medium
+    note: 同じ依頼の繰り返しは DARK-07、OSの許可は ONB-01、確認の多すぎは FLOW-04、同時に何枚も出るのは design-antipatterns の AP-03 に寄せて片方のみ出す
+
+  - id: FLOW-07
+    category: flow
+    ref: NN/g
+    check: スクロールの速さ・向き・止まる位置を、画面の側で変えていない
+    rule: >-
+      縦に動かしたのに横へ進む、1回で1画面分飛ぶ、しばらく先へ進まない、を避ける。
+      コードでは wheel / touchmove の preventDefault、ページ全体の scroll-snap-type: mandatory、スクロール中に画面を固定する演出を見る。
+      使うなら短くし、読ませる文とスマホの画面には使わない
+    requires: [runtime, code]
+    auto: false
+    severity: medium
+    note: 横に送る並びの吸着、地図・描画・ゲームの操作面は対象外
+
   # === ゲシュタルト / レイアウト（GST-05 のみノーマンのシグニファイア）=========
   - id: GST-01
     category: layout
@@ -699,10 +738,15 @@ items:
   - id: GST-02
     category: layout
     ref: 類同
-    check: 同じ役割の要素が同じ見た目
+    check: 同じ役割の要素が同じ見た目で、違う役割の要素が見間違えられない
+    rule: >-
+      主ボタン・札・見出しなど、同じ役割の物は形と色がそろっている。
+      逆に、意味の違う物（経験値と敵の体力のゲージ、飾りの札と押せる札など）を、同じ形・同じ色で、隣や同じ場所に出さない。
+      別の時に同じ場所へ出る物も、画面を見比べて確かめる。離す・形を変える・名前を添えるのどれかで分ける
     requires: [screenshot]
     auto: false
     severity: medium
+    note: 色の役割だけが論点なら TOKEN-05、押せるかどうかの見分けなら GST-05 に寄せて片方のみ出す
 
   - id: GST-03
     category: layout
@@ -790,6 +834,20 @@ items:
     auto: false
     severity: low
 
+  - id: GST-12
+    category: layout
+    ref: NN/g
+    check: 下や横に続きがあるのに、そこで終わりに見えない
+    rule: >-
+      画面いっぱいの画像・端から端までの区切り線・大きな余白が画面の下端に重なり、続きが見えない状態を避ける。
+      次の内容の頭を少し見せる。横に送る並びは、端の1枚を途中まで見せるか矢印を出す
+    requires: [runtime, screenshot]
+    auto: false
+    severity: medium
+    note: >-
+      実際の画面の高さで見る。ページ全体を1枚にした画像だけでは判定しない。
+      隠れているのが主要な操作なら WALK-02 に寄せる。続きが補足だけなら low に落とす
+
   - id: NORM-01
     category: layout
     ref: Norman/マッピング
@@ -817,6 +875,7 @@ items:
     requires: [screenshot, code]
     auto: false
     severity: medium
+    note: 理由をボタンの文言そのものに入れている場合は COPY-13 に寄せて片方のみ出す
 
   - id: NORM-04
     category: layout
@@ -831,6 +890,32 @@ items:
     note: >-
       カーソルを乗せたときの見た目の変化が無い事象は TOKEN-08、寸法の最小値は A11Y-O-06 に寄せて片方のみ出す。
       リンクを広げるときも、リンクの中にボタンを入れ子にしない（A11Y-R-04）
+
+  - id: NORM-05
+    category: layout
+    ref: Norman/シグニファイア
+    check: アイコンだけのボタンに頼らず、意味が文字でも見える
+    rule: >-
+      検索の虫めがね・ホームの家・印刷のように広く通じる物以外は、文字のラベルを常に見せる。
+      カーソルを乗せたときや長押しで出る説明だけにしない
+    requires: [screenshot, code]
+    auto: false
+    severity: medium
+    note: 読み上げ名の欠落は A11Y-R-04 の担当。閉じる（×）と戻るが決まった位置にある場合は指摘しない。三本線のメニューだけなら low に落とす
+
+  - id: NORM-06
+    category: layout
+    ref: NN/g
+    check: 切り替えボタンの文言が、今の状態か、押した後の動作か読み分けられる
+    rule: >-
+      「ミュート」だけでは、今消えているのか、押すと消えるのか分からない。
+      状態の表示と動作のボタンを分けるか、状態はアイコンと見た目、動作は文字で示す（消音中の印＋「音を出す」）
+    requires: [screenshot, code, runtime]
+    auto: false
+    severity: medium
+    note: >-
+      再生／停止のように慣習で通じる物と、項目名が変わらずつまみの位置で状態が分かるスイッチは対象外。
+      状態が読み上げに伝わらない事象は A11Y-R-04 の担当
 
   # === Laws of UX ==============================================
   - id: LAW-HICK
@@ -1104,11 +1189,26 @@ items:
     auto: true
     severity: low
 
+  - id: FORM-13
+    category: form
+    ref: NN/g / GOV.UK Design System
+    check: プルダウンを、ほかの部品の方が速く選べる所に使っていない
+    rule: >-
+      選択肢が5つ未満ならラジオボタンなど全部見える形、生年月日・年齢のように本人が覚えている値は入力欄、
+      15を大きく超える一覧は文字で絞り込める入力欄にする。
+      別の欄を選ぶと中身が黙って入れ替わる作りを避ける
+    requires: [code, screenshot]
+    auto: false
+    severity: low
+    note: 場所が狭い道具の帯や、初期値のままでよい設定は対象外。初期値が適切かは COG-02 の担当
+
   # === マイクロコピー ==========================================
   - id: COPY-01
     category: copy
     check: ボタンが動詞＋目的語になっている
-    rule: 「送信」「OK」ではなく「予約を確定する」
+    rule: >-
+      「送信」「OK」ではなく「予約を確定する」。
+      一覧の行のように対象の名前がすぐ横にある所は「買う」など動詞だけでよい。その場合も読み上げ名には対象を含める
     requires: [screenshot, code]
     auto: false
     severity: medium
@@ -1284,12 +1384,42 @@ items:
     severity: low
     note: 状態ごとに次の操作が変わる一覧（公開／下書き／予約 など）は対象外。強調全般の多さは LAW-RESTORFF に寄せて片方のみ出す
 
+  - id: COPY-13
+    category: copy
+    ref: 経験則（Material 3 / Apple HIG の文言の指針から導いた判断）
+    check: 一覧やカードのボタンの文言に、変わる値や押せない理由を入れていない
+    rule: >-
+      「400コインで買う」「コインが600枚足りない」でなく、ボタンは「買う」とし、値段はすぐ横に、不足の数は値段のそばに書く。
+      値が変わるたびに文言の長さが変わり、折れる・行ごとに幅がずれる・値段を見比べにくい。
+      値を載せてよいのは次の3つ。支払いの確定のように、画面で1つだけのボタンで押す直前に金額を確かめる所（「1,980円を支払う」）、
+      値段が選択肢の名前になっているボタン（「月額 680円」と「年額 6,800円」）、確認ダイアログの件数（「3件を削除する」）。
+      載せるなら、いちばん大きい桁でも1行に収める
+    requires: [code, screenshot]
+    auto: false
+    severity: low
+    note: 一律の禁止ではないので「違反」と書かない。折れている事象も同時にあれば COPY-14 でなくこちらで1件だけ出す。未読数などの印は文言ではないので対象外
+
+  - id: COPY-14
+    category: copy
+    ref: Material 3
+    check: ボタン・タブ・見出し・一覧の品の名前・短い知らせの文言が、1行に収まっている
+    rule: >-
+      対象の端末でいちばん狭い幅・ふつうの文字サイズで、2行に折れたり「…」で切れたりしない。
+      直す順は、言葉を削る → 値や補足を外へ出す → 幅を広げる。字を小さくして収めない
+    requires: [runtime, screenshot]
+    auto: false
+    severity: low
+    note: >-
+      説明文・会話・規約など読ませる文、利用者が入れた文字、文字を拡大したときの折れは対象外。
+      削ると操作の意味が分からなくなる文は、折れたままでよい。
+      固定の大きさで文字が欠ける・重なるのは A11Y-P-10、翻訳で伸びて崩れるのは I18N-01 に寄せて片方のみ出す
+
   # === ダークパターン ==========================================
   - id: DARK-01
     category: ethics
     check: 同意・オプションがデフォルトONになっていない
     rule: >-
-      対象は同意・課金・データ利用に関わる選択肢。
+      対象は同意・課金・データ利用に関わる選択肢。頼んでいない品やサービスをカートに入れておくのも同じ。
       ユーザー自身の表示設定（ダークモード等）の初期値は対象外
     requires: [screenshot, code]
     auto: false
@@ -1305,8 +1435,10 @@ items:
 
   - id: DARK-08
     category: ethics
-    check: 無料期間の終了と課金開始を事前に告知している
-    rule: 強制的な継続（無告知での自動課金）。DARK-02 の解約導線の容易さとは別の判定
+    check: 定期課金であることと、無料期間の終了・課金開始を事前に告知している
+    rule: >-
+      申し込みボタンの近くに、自動で続くこと・金額・間隔を書く。無料期間が終わる前に知らせる。
+      DARK-02 の解約導線の容易さとは別の判定
     requires: [flow]
     auto: false
     severity: high
@@ -1370,6 +1502,44 @@ items:
     requires: [screenshot, code]
     auto: false
     severity: high
+
+  - id: DARK-11
+    category: ethics
+    ref: Deceptive Design / 景表法の告示（ステルスマーケティング）
+    check: 広告が、画面の部品や記事に見えない
+    rule: >-
+      広告・提携の紹介には「広告」「PR」などの文字を見える大きさで付ける。
+      ダウンロード・次へ・閉じるなどのボタンや、記事の一覧に似せない。似ていると誤って押す
+    requires: [screenshot, code]
+    auto: false
+    severity: high
+    note: 広告かどうかが入力から分からなければ要確認に出す
+
+  - id: DARK-12
+    category: ethics
+    ref: Deceptive Design / EU CPCネットワークの原則（2025）
+    check: 有料の通貨やポイントで、現実の金額が分からなくなっていない
+    rule: >-
+      お金で買える通貨で売る品には、円でいくらに当たるかを添える。通貨の種類や両替の段を増やさない。
+      品の値段と合わない束でしか通貨を売らず、必ず余らせる売り方を避ける
+    requires: [screenshot, flow, code]
+    auto: false
+    severity: medium
+    note: >-
+      遊んで手に入るだけで、お金では買えない通貨は対象外。両方で手に入る通貨は対象。
+      EUの原則は当局の指針で拘束力は無いので、「違反」と書かない
+
+  - id: DARK-13
+    category: ethics
+    ref: Deceptive Design
+    check: 料金プランを同じ条件で見比べられる
+    rule: >-
+      税・手数料・期間（月あたりか年払いか）の基準をそろえ、同じ項目を同じ順に並べる。
+      いちばん安いプランだけを、別の画面や小さなリンクの奥に置かない
+    requires: [screenshot, flow]
+    auto: false
+    severity: medium
+    note: 最終画面で費用が増える事象は DARK-06、元値の実態は DARK-10 に寄せて片方のみ出す
 
   # === モバイル固有 ============================================
   - id: MOB-01
@@ -1435,6 +1605,20 @@ items:
     severity: medium
     note: 通信断で入力が消えるのは STATE-OFFLINE の担当。片方のみ出す
 
+  - id: MOB-09
+    category: mobile
+    ref: Apple HIG / NN/g
+    check: スワイプ・長押しなど、手がかりの見えない操作だけに機能を置いていない
+    rule: >-
+      一覧の削除・編集・詳しい情報などを、ボタンやメニューからもできる。ジェスチャーは近道として足す。
+      コードでは swipe / longpress / contextmenu の処理ごとに、同じ動作を呼ぶ見える部品があるかを見る
+    requires: [code, runtime, flow]
+    auto: false
+    severity: medium
+    note: >-
+      遊びの中身であるゲームの操作は、初回にやり方を見せていれば対象外。
+      キーボードでも操作できないなら A11Y-O-01、ドラッグの代替は A11Y-O-08、カーソルを乗せて出る情報は MOB-05 に寄せて片方のみ出す
+
   # === パフォーマンス / 体感速度 ===============================
   - id: PERF-01
     category: performance
@@ -1485,7 +1669,10 @@ items:
   # === 情報アーキテクチャ ======================================
   - id: IA-01
     category: ia
-    check: 主要機能まで3タップ以内で到達できる
+    check: 主要機能への道筋が、迷わずたどれて遠回りが無い
+    rule: >-
+      各段で次に選ぶ物が名前から分かり、進むほど内容が絞られる。
+      タップ数は根拠の補足に書いてよいが、「3回を超えた」ことだけでは指摘しない（3クリックの決まりに裏付けは無い）
     requires: [flow]
     auto: false
     severity: medium
@@ -1536,6 +1723,18 @@ items:
     requires: [flow, screenshot]
     auto: false
     severity: medium
+
+  - id: IA-08
+    category: ia
+    ref: NN/g / WCAG 達成方法 G201（参考）
+    check: リンクが、予告なく新しいタブや窓を開かない
+    rule: >-
+      既定は同じタブで開く。入力の途中で見る規約や、並べて見比べる資料のように、元の画面を残す理由がある時だけ新しいタブにし、
+      押す前に文字かアイコンで知らせる。コードでは target="_blank" と window.open を見る
+    requires: [code, runtime]
+    auto: false
+    severity: low
+    note: 達成基準ではないので「違反」と書かない。フォーカスが当たっただけで開く事象は A11Y-U-09 の担当
 
   # === オンボーディング / 権限 =================================
   - id: ONB-01
