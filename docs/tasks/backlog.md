@@ -42,6 +42,7 @@
 - [x] #28 法則・思考・流れ・状態・信頼の50語のうちチェックリストに無い観点を足し、用語からidを引く早見表を置く → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
 - [x] #30 AIっぽいUIを避けるチェックリストのうち、チェックリストに無い観点を足す → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
 - [x] #42 操作と流れのアンチパターン14項目を出典つきで足し、重なる項目を補う → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
+- [x] #43 情報デザインの原則（余白・整列・グループ・配色・文字・図表）を名古屋大学の資料から取り込み、重なる項目を補う → [.claude/skills/uiux-review/references/uiux-heuristics.md](../../.claude/skills/uiux-review/references/uiux-heuristics.md)
 - [ ] #23 手順書の食い違い4点を直す（WALK-*のrequiresにcodeが無い、runtimeが無いときの書き方が無い、codeで代替したときの確信度がinferred以上で確定も許す、深刻度の±1補正が任意か必須か読めない） → [.claude/skills/uiux-review/references/uiux-checklist.yaml](../../.claude/skills/uiux-review/references/uiux-checklist.yaml)
 
 ### ハーネス設定の不要物の整理
