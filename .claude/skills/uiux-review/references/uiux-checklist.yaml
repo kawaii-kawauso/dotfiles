@@ -698,6 +698,7 @@ items:
     requires: [flow, code, runtime]
     auto: false
     severity: medium
+    note: 利用者が開いた窓どうしの重なりを見る。頼まれていない案内の窓が出てくる事象は FLOW-06 に寄せて片方のみ出す
 
   - id: FLOW-06
     category: flow
@@ -897,7 +898,8 @@ items:
     check: アイコンだけのボタンに頼らず、意味が文字でも見える
     rule: >-
       検索の虫めがね・ホームの家・印刷のように広く通じる物以外は、文字のラベルを常に見せる。
-      カーソルを乗せたときや長押しで出る説明だけにしない
+      カーソルを乗せたときや長押しで出る説明だけにしない。
+      AI機能の入口も、キラキラのアイコンだけにせず「要約」「短くする」など何が起きるかを書く
     requires: [screenshot, code]
     auto: false
     severity: medium
@@ -1348,6 +1350,7 @@ items:
     requires: [code, screenshot]
     auto: true
     severity: low
+    note: 文字のラベルが無く、絵文字だけでは何のボタンか分からない場合は NORM-05 に寄せて片方のみ出す
 
   - id: DECO-04
     category: decoration
@@ -2205,16 +2208,6 @@ items:
     requires: [screenshot, runtime]
     auto: false
     severity: medium
-
-  - id: AI-07
-    category: ai
-    ref: NN/g 2024
-    check: AI機能の入口が、キラキラのアイコンだけでなく動作の名前で分かる
-    rule: 「要約」「短くする」のように、何が起きるかを文字で書く。アイコンを添えるのはよいが、アイコンだけにしない
-    requires: [screenshot, code]
-    auto: false
-    severity: medium
-    note: 文字が添えてあり飾りが余分なだけなら low に落とす。読み上げ名の欠落は A11Y-R-04 の担当
 
 
 # ---------------------------------------------------------------
